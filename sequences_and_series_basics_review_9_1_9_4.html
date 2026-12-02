@@ -1,0 +1,3252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sequences and Series Basics Review (9.1–9.4) | Calculus II Honors</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Font: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <!-- KaTeX CSS & JS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+    .font-mono-math {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .katex {
+      font-size: 1.12em;
+    }
+    .katex-display {
+      margin: 0.5rem 0;
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.96); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop-in {
+      animation: popIn 0.2s ease-out forwards;
+    }
+
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #print-report-area, #print-report-area * {
+        visibility: visible;
+      }
+      #print-report-area {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: white !important;
+        color: black !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col pb-20">
+
+  <!-- Sticky Top Dashboard Header -->
+  <header class="sticky top-0 z-40 bg-slate-900 text-white shadow-lg border-b border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 py-3 sm:py-4">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <!-- Title & Course Badge -->
+        <div class="flex items-start sm:items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider bg-indigo-500/20 text-indigo-300 border border-indigo-400/30 rounded-full">
+                Calculus II Honors
+              </span>
+              <span class="text-xs text-slate-400 font-medium">Sections 9.1 – 9.4</span>
+            </div>
+            <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-white mt-1">
+              Sequences &amp; Series Basics Review
+            </h1>
+          </div>
+
+          <!-- Mobile Turn-In Button -->
+          <button
+            type="button"
+            onclick="openSummaryModal()"
+            class="lg:hidden shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold shadow-sm transition cursor-pointer"
+          >
+            <span>📋 Turn-In Report</span>
+          </button>
+        </div>
+
+        <!-- Student Name & Stats Cluster -->
+        <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
+          <!-- Student Name Input -->
+          <div class="flex items-center bg-slate-800/90 border border-slate-700 rounded-xl px-3 py-1.5">
+            <label for="student-name" class="text-xs text-slate-400 mr-2 font-medium whitespace-nowrap">Student:</label>
+            <input
+              id="student-name"
+              type="text"
+              placeholder="Enter your name..."
+              oninput="state.studentName = this.value; saveState();"
+              class="bg-transparent text-sm text-white placeholder-slate-500 focus:outline-none w-32 sm:w-40 font-medium"
+            />
+          </div>
+
+          <!-- Streak Pill -->
+          <div class="flex items-center gap-2 bg-slate-800/90 border border-slate-700 rounded-xl px-3 py-1.5" title="Current & Best Consecutive Correct Streak">
+            <span class="text-base">🔥</span>
+            <div class="leading-tight">
+              <div class="text-xs font-bold text-amber-400">
+                Streak: <span id="stat-streak">0</span>
+              </div>
+              <div class="text-[10px] text-slate-400">
+                Best: <span id="stat-best-streak">0</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Extra Practice Counter -->
+          <div class="flex items-center gap-2 bg-slate-800/90 border border-slate-700 rounded-xl px-3 py-1.5" title="Additional Infinite Practice Problems Solved">
+            <span class="text-base">♾️</span>
+            <div class="leading-tight">
+              <div class="text-xs font-bold text-sky-400">
+                Extra Solved: <span id="stat-extra-solved">0</span>
+              </div>
+              <div class="text-[10px] text-slate-400">
+                Hints Used: <span id="stat-hints-used">0</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Desktop Turn-In Report Button -->
+          <button
+            type="button"
+            onclick="openSummaryModal()"
+            class="hidden lg:inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:bg-emerald-700 text-white text-sm font-semibold shadow-md transition cursor-pointer"
+          >
+            <span>📋 Turn-In Summary &amp; Export</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress Bar & Goal Row -->
+      <div class="mt-3 pt-3 border-t border-slate-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div class="flex-1 flex items-center gap-3">
+          <div class="text-xs font-semibold text-slate-300 whitespace-nowrap">
+            Core Mastery: <span id="stat-core-mastered" class="text-emerald-400 font-bold">0</span> / 23
+          </div>
+          <div class="flex-1 h-2.5 bg-slate-800 rounded-full overflow-hidden border border-slate-700/60">
+            <div
+              id="mastery-progress-bar"
+              class="h-full bg-gradient-to-r from-indigo-500 via-sky-400 to-emerald-400 rounded-full transition-all duration-500"
+              style="width: 0%"
+            ></div>
+          </div>
+          <div class="flex items-center gap-1.5 text-xs text-slate-300 whitespace-nowrap">
+            <span>Goal:</span>
+            <select
+              id="mastery-goal-select"
+              onchange="updateMasteryGoal(this.value)"
+              class="bg-slate-800 border border-slate-700 rounded-lg px-2 py-0.5 text-xs font-semibold text-white focus:outline-none focus:border-indigo-400"
+            >
+              <option value="15">15 / 23</option>
+              <option value="18">18 / 23</option>
+              <option value="20">20 / 23</option>
+              <option value="23" selected>23 / 23 (100%)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Goal Celebration Banner (Hidden until reached) -->
+        <div id="goal-banner" class="hidden items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-bold animate-pop-in">
+          <span>🏆 Mastery Goal Reached! Keep going with Infinite Practice!</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sub-bar: Section Filter Pills -->
+    <div class="bg-slate-800/95 border-t border-slate-700/80">
+      <div class="max-w-6xl mx-auto px-4 py-2 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0" id="filter-pills">
+          <button type="button" onclick="setFilter('all')" data-filter="all" class="filter-pill px-3 py-1 rounded-lg text-xs font-semibold bg-indigo-600 text-white whitespace-nowrap transition cursor-pointer">
+            All Sections (23)
+          </button>
+          <button type="button" onclick="setFilter('9.1')" data-filter="9.1" class="filter-pill px-3 py-1 rounded-lg text-xs font-semibold bg-slate-700/70 text-slate-300 hover:bg-slate-700 whitespace-nowrap transition cursor-pointer">
+            9.1 Sequences
+          </button>
+          <button type="button" onclick="setFilter('9.2')" data-filter="9.2" class="filter-pill px-3 py-1 rounded-lg text-xs font-semibold bg-slate-700/70 text-slate-300 hover:bg-slate-700 whitespace-nowrap transition cursor-pointer">
+            9.2 Divergence &amp; Telescoping
+          </button>
+          <button type="button" onclick="setFilter('9.3')" data-filter="9.3" class="filter-pill px-3 py-1 rounded-lg text-xs font-semibold bg-slate-700/70 text-slate-300 hover:bg-slate-700 whitespace-nowrap transition cursor-pointer">
+            9.3 p-Series, Geom &amp; Integral
+          </button>
+          <button type="button" onclick="setFilter('9.4')" data-filter="9.4" class="filter-pill px-3 py-1 rounded-lg text-xs font-semibold bg-slate-700/70 text-slate-300 hover:bg-slate-700 whitespace-nowrap transition cursor-pointer">
+            9.4 Comparison Tests
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Worksheet Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 sm:py-8 space-y-8" id="worksheet-container">
+    <!-- Sections and Problem Cards are dynamically rendered here -->
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-6 mt-12">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+      <div>
+        <strong>Calculus II Honors</strong> — Interactive Sequences &amp; Series Basics Review (9.1–9.4)
+      </div>
+      <div class="flex items-center gap-4">
+        <button type="button" onclick="resetAllProgress()" class="text-rose-600 hover:text-rose-700 font-semibold underline cursor-pointer">
+          Reset All Worksheet Progress
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Sticky Bottom Math Quick-Insert Toolbar -->
+  <div class="no-print fixed bottom-0 inset-x-0 z-40 bg-slate-900/95 backdrop-blur-md border-t border-slate-700/90 shadow-2xl">
+    <div class="max-w-6xl mx-auto px-4 py-2.5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-1.5 overflow-x-auto w-full sm:w-auto">
+        <span class="text-xs text-slate-300 font-semibold mr-1 whitespace-nowrap">Insert symbol:</span>
+        <button type="button" onmousedown="event.preventDefault()" onclick="insertSymbol('≤')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-indigo-600 active:bg-indigo-500 border border-slate-700 text-white font-mono-math text-xs sm:text-sm font-semibold transition cursor-pointer" title="Less than or equal to">≤</button>
+        <button type="button" onmousedown="event.preventDefault()" onclick="insertSymbol('≥')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-indigo-600 active:bg-indigo-500 border border-slate-700 text-white font-mono-math text-xs sm:text-sm font-semibold transition cursor-pointer" title="Greater than or equal to">≥</button>
+        <button type="button" onmousedown="event.preventDefault()" onclick="insertSymbol('∞')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-indigo-600 active:bg-indigo-500 border border-slate-700 text-white font-mono-math text-xs sm:text-sm font-semibold transition cursor-pointer" title="Infinity">∞</button>
+        <button type="button" onmousedown="event.preventDefault()" onclick="insertSymbol('π')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-indigo-600 active:bg-indigo-500 border border-slate-700 text-white font-mono-math text-xs sm:text-sm font-semibold transition cursor-pointer" title="Pi">π</button>
+        <button type="button" onmousedown="event.preventDefault()" onclick="insertSymbol('e')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-indigo-600 active:bg-indigo-500 border border-slate-700 text-white font-mono-math text-xs sm:text-sm font-semibold transition cursor-pointer" title="Euler's Number e">e</button>
+        <button type="button" onmousedown="event.preventDefault()" onclick="insertSymbol('sqrt()')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-indigo-600 active:bg-indigo-500 border border-slate-700 text-white font-mono-math text-xs sm:text-sm font-semibold transition cursor-pointer" title="Square root">√()</button>
+        <button type="button" onmousedown="event.preventDefault()" onclick="insertSymbol('cbrt()')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-indigo-600 active:bg-indigo-500 border border-slate-700 text-white font-mono-math text-xs sm:text-sm font-semibold transition cursor-pointer" title="Cube root">∛()</button>
+        <button type="button" onmousedown="event.preventDefault()" onclick="insertSymbol('ln()')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-indigo-600 active:bg-indigo-500 border border-slate-700 text-white font-mono-math text-xs sm:text-sm font-semibold transition cursor-pointer" title="Natural Log">ln()</button>
+        <button type="button" onmousedown="event.preventDefault()" onclick="insertSymbol('^')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-indigo-600 active:bg-indigo-500 border border-slate-700 text-white font-mono-math text-xs sm:text-sm font-semibold transition cursor-pointer" title="Exponent">^</button>
+        <button type="button" onmousedown="event.preventDefault()" onclick="insertSymbol('/')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-indigo-600 active:bg-indigo-500 border border-slate-700 text-white font-mono-math text-xs sm:text-sm font-semibold transition cursor-pointer" title="Fraction">/</button>
+        <button type="button" onmousedown="event.preventDefault()" onclick="insertSymbol('DNE')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-indigo-600 active:bg-indigo-500 border border-slate-700 text-white font-mono-math text-xs sm:text-sm font-semibold transition cursor-pointer" title="Does Not Exist">DNE</button>
+      </div>
+      <span class="hidden md:inline text-[11px] text-slate-400 whitespace-nowrap">
+        Click an answer box, then tap a symbol to insert
+      </span>
+    </div>
+  </div>
+
+  <!-- Turn-In Summary & Export Modal -->
+  <div id="summary-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/70 backdrop-blur-xs p-3 sm:p-6 overflow-y-auto">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-4xl w-full max-h-[90vh] flex flex-col overflow-hidden border border-slate-200 animate-pop-in">
+      <!-- Modal Top Controls (No Print) -->
+      <div class="no-print px-6 py-4 bg-slate-900 text-white flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <span class="text-lg">📋</span>
+          <h2 class="text-base sm:text-lg font-bold">Student Turn-In Summary &amp; Mastery Report</h2>
+        </div>
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            onclick="window.print()"
+            class="px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-semibold transition cursor-pointer"
+          >
+            🖨️ Print / Save PDF
+          </button>
+          <button
+            type="button"
+            onclick="downloadSummaryTxt()"
+            class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold transition cursor-pointer"
+          >
+            ⬇️ Download (.txt)
+          </button>
+          <button
+            type="button"
+            onclick="closeSummaryModal()"
+            class="p-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition cursor-pointer"
+            aria-label="Close modal"
+          >
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- Printable Area -->
+      <div id="print-report-area" class="p-6 sm:p-8 overflow-y-auto space-y-6 bg-white">
+        <div class="border-b-2 border-slate-800 pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-indigo-600">Calculus II Honors • Sections 9.1–9.4</div>
+            <h1 class="text-2xl font-extrabold text-slate-900 mt-0.5">Sequences and Series Basics Review</h1>
+            <p class="text-sm text-slate-600 mt-1">
+              Student Name: <span id="report-student-name" class="font-bold text-slate-900 underline">_______________________</span>
+            </p>
+          </div>
+          <div class="text-left sm:text-right text-xs text-slate-500 space-y-1">
+            <div>Generated: <span id="report-date" class="font-semibold text-slate-700"></span></div>
+            <div>Mastery Goal: <span id="report-goal" class="font-semibold text-slate-700">23 / 23</span></div>
+          </div>
+        </div>
+
+        <!-- Summary KPI Cards -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200">
+            <div class="text-xs font-semibold text-emerald-700">Core Worksheet Score</div>
+            <div class="text-2xl font-extrabold text-emerald-900 mt-0.5" id="report-core-score">0 / 23</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-sky-50 border border-sky-200">
+            <div class="text-xs font-semibold text-sky-700">Extra Practice Solved</div>
+            <div class="text-2xl font-extrabold text-sky-900 mt-0.5" id="report-extra-score">0</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200">
+            <div class="text-xs font-semibold text-amber-700">Best Streak</div>
+            <div class="text-2xl font-extrabold text-amber-900 mt-0.5" id="report-best-streak">0 🔥</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-100 border border-slate-200">
+            <div class="text-xs font-semibold text-slate-600">Total Hints Used</div>
+            <div class="text-2xl font-extrabold text-slate-900 mt-0.5" id="report-hints-used">0</div>
+          </div>
+        </div>
+
+        <!-- Detailed Problem Table -->
+        <div>
+          <h3 class="text-sm font-bold uppercase tracking-wider text-slate-700 mb-3">Problem-by-Problem Breakdown</h3>
+          <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-slate-100 border-b border-slate-200 text-slate-700 font-bold">
+                  <th class="py-2.5 px-3">#</th>
+                  <th class="py-2.5 px-3">Section</th>
+                  <th class="py-2.5 px-3">Problem</th>
+                  <th class="py-2.5 px-3">Student Response</th>
+                  <th class="py-2.5 px-3 text-center">Tries</th>
+                  <th class="py-2.5 px-3 text-center">Hints</th>
+                  <th class="py-2.5 px-3">Status</th>
+                </tr>
+              </thead>
+              <tbody id="report-table-body" class="divide-y divide-slate-200">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Confirmation Dialog Modal (Replaces window.confirm) -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl shadow-xl max-w-md w-full p-6 border border-slate-200 animate-pop-in">
+      <h3 class="text-lg font-bold text-slate-900" id="confirm-title">Reset Progress?</h3>
+      <p class="text-sm text-slate-600 mt-2" id="confirm-message">
+        This will clear all your answers, streaks, hints, and restore the original 23 worksheet problems.
+      </p>
+      <div class="mt-5 flex items-center justify-end gap-2.5">
+        <button type="button" onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold transition cursor-pointer">
+          Cancel
+        </button>
+        <button type="button" id="confirm-yes-btn" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-sm font-semibold transition cursor-pointer">
+          Yes, Reset Everything
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /*************************************************************************
+     * 1. MATH EXPRESSION EVALUATOR & SMART NORMALIZATION ENGINE
+     *************************************************************************/
+    let activeInputElement = null;
+    let lastFocusedFieldMeta = null;
+
+    document.addEventListener('focusin', (e) => {
+      if (e.target && e.target.tagName === 'INPUT' && e.target.dataset.mathInput === 'true') {
+        activeInputElement = e.target;
+        lastFocusedFieldMeta = {
+          problemId: e.target.dataset.problemId || '',
+          fieldKey: e.target.dataset.fieldKey || ''
+        };
+      }
+    });
+
+    function insertSymbol(sym) {
+      if ((!activeInputElement || !document.body.contains(activeInputElement)) && lastFocusedFieldMeta) {
+        activeInputElement = document.querySelector(
+          `input[data-problem-id="${lastFocusedFieldMeta.problemId}"][data-field-key="${lastFocusedFieldMeta.fieldKey}"]`
+        );
+      }
+      if (!activeInputElement) return;
+      const start = activeInputElement.selectionStart ?? activeInputElement.value.length;
+      const end = activeInputElement.selectionEnd ?? activeInputElement.value.length;
+      const val = activeInputElement.value;
+      activeInputElement.value = val.slice(0, start) + sym + val.slice(end);
+      const cursorOffset = sym.endsWith('()') ? sym.length - 1 : sym.length;
+      activeInputElement.focus();
+      activeInputElement.setSelectionRange(start + cursorOffset, start + cursorOffset);
+      activeInputElement.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+
+    function normalizeText(str) {
+      return (str ?? '').toString().trim().toLowerCase();
+    }
+
+    function isDNEorBlank(str) {
+      const s = normalizeText(str).replace(/[^a-z0-9+-]/g, '');
+      return (
+        s === '' ||
+        s === 'dne' ||
+        s === 'none' ||
+        s === 'na' ||
+        s === 'no' ||
+        s === 'diverges' ||
+        s === 'inf' ||
+        s === '+inf' ||
+        s === '-inf' ||
+        s === 'infinity' ||
+        s === '+infinity' ||
+        s === '-infinity' ||
+        (str ?? '').toString().includes('∞')
+      );
+    }
+
+    function isInfinityToken(str) {
+      const raw = (str ?? '').toString().trim().toLowerCase();
+      return (
+        raw === '∞' ||
+        raw === '+∞' ||
+        raw === 'inf' ||
+        raw === '+inf' ||
+        raw === 'infinity' ||
+        raw === '+infinity'
+      );
+    }
+
+    function isNegInfinityToken(str) {
+      const raw = (str ?? '').toString().trim().toLowerCase();
+      return raw === '-∞' || raw === '-inf' || raw === '-infinity';
+    }
+
+    function prepareMathJS(exprStr, nVal = null) {
+      let s = (exprStr ?? '').toString().trim();
+      if (!s) return null;
+
+      // Strip leading "a_n =", "b_n =", "S =" if student included equation LHS
+      s = s.replace(/^[a-zA-Z]_?n?\s*=\s*/, '');
+
+      // Normalize unicode symbols
+      s = s
+        .replace(/π/g, 'pi')
+        .replace(/√\s*\(/g, 'sqrt(')
+        .replace(/√\s*([0-9a-zA-Z.]+)/g, 'sqrt($1)')
+        .replace(/∛\s*\(/g, 'cbrt(')
+        .replace(/∛\s*([0-9a-zA-Z.]+)/g, 'cbrt($1)')
+        .replace(/−/g, '-')
+        .replace(/×/g, '*')
+        .replace(/÷/g, '/');
+
+      // Replace ^ with **
+      s = s.replace(/\^/g, '**');
+
+      // Implicit multiplication helpers
+      s = s
+        .replace(/(\d)\s*(pi|e|n|sqrt|cbrt|ln|log|sin|cos|tan|\()/gi, '$1*$2')
+        .replace(/\)\s*(\d|pi|e|n|sqrt|cbrt|ln|log|sin|cos|tan|\()/gi, ')*$1')
+        .replace(/\b(pi|e|n)\s*\(/gi, '$1*(')
+        .replace(/\b(pi)\s*(e|n)\b/gi, '$1*$2')
+        .replace(/\b(e)\s*(pi|n)\b/gi, '$1*$2')
+        .replace(/\b(n)\s*(pi|e)\b/gi, '$1*$2');
+
+      const scope = {
+        pi: Math.PI,
+        e: Math.E,
+        sqrt: Math.sqrt,
+        cbrt: Math.cbrt,
+        ln: Math.log,
+        log: Math.log,
+        sin: Math.sin,
+        cos: Math.cos,
+        tan: Math.tan,
+        abs: Math.abs,
+        n: nVal
+      };
+
+      // Validate that only safe identifiers exist
+      const cleanedForCheck = s.replace(/\b(pi|e|sqrt|cbrt|ln|log|sin|cos|tan|abs|n)\b/gi, '');
+      if (/[^0-9+\-*/().\s*]/.test(cleanedForCheck)) {
+        return null;
+      }
+
+      try {
+        const fn = new Function(
+          'scope',
+          `with (scope) { return (${s}); }`
+        );
+        const val = fn(scope);
+        return typeof val === 'number' && !Number.isNaN(val) ? val : NaN;
+      } catch (err) {
+        return NaN;
+      }
+    }
+
+    function evalMathExpr(exprStr) {
+      const raw = (exprStr ?? '').toString().trim();
+      if (!raw) return NaN;
+      if (isInfinityToken(raw)) return Infinity;
+      if (isNegInfinityToken(raw)) return -Infinity;
+      const val = prepareMathJS(raw, null);
+      return val === null ? NaN : val;
+    }
+
+    function evalExprAtN(exprStr, nVal) {
+      const val = prepareMathJS(exprStr, nVal);
+      return val === null ? NaN : val;
+    }
+
+    function compareExprInN(userExpr, targetExpr, sampleNs = [1, 2, 3, 5, 10, 25]) {
+      const raw = (userExpr ?? '').toString().trim();
+      if (!raw) return false;
+      let validCount = 0;
+      for (const n of sampleNs) {
+        const uVal = evalExprAtN(raw, n);
+        const tVal = evalExprAtN(targetExpr, n);
+        if (!Number.isFinite(uVal) || !Number.isFinite(tVal)) {
+          return false;
+        }
+        if (Math.abs(uVal - tVal) > 1e-4 * Math.max(1, Math.abs(tVal))) {
+          return false;
+        }
+        validCount++;
+      }
+      return validCount === sampleNs.length;
+    }
+
+    function hasTopLevelSubtraction(exprStr) {
+      let s = (exprStr ?? '').toString().trim();
+      s = s.replace(/^[a-zA-Z]_?n?\s*=\s*/, '');
+      let depth = 0;
+      for (let i = 0; i < s.length; i++) {
+        const ch = s[i];
+        if (ch === '(') depth++;
+        else if (ch === ')') depth--;
+        else if (depth === 0 && i > 0 && (ch === '-' || ch === '−')) {
+          const prev = s.slice(0, i).trim();
+          if (prev && !/[+\-*/^]$/.test(prev)) {
+            return true;
+          }
+        }
+      }
+      return false;
+    }
+
+    function isPositiveConstantMultipleOf(userExpr, targetExpr, sampleNs = [2, 4, 8, 16, 32]) {
+      const raw = (userExpr ?? '').toString().trim();
+      if (!raw) return false;
+      let ratio = null;
+      for (const n of sampleNs) {
+        const uVal = evalExprAtN(raw, n);
+        const tVal = evalExprAtN(targetExpr, n);
+        if (!Number.isFinite(uVal) || !Number.isFinite(tVal) || uVal <= 0 || tVal <= 0) {
+          return false;
+        }
+        const r = uVal / tVal;
+        if (ratio === null) {
+          ratio = r;
+        } else if (Math.abs(r - ratio) > 1e-4 * Math.max(1, Math.abs(ratio))) {
+          return false;
+        }
+      }
+      return ratio !== null && ratio > 0;
+    }
+
+    function matchInequalitySymbol(userStr, expectedDir) {
+      const s = (userStr ?? '').toString().trim().replace(/\s+/g, '');
+      if (expectedDir === '<=') {
+        return s === '<=' || s === '≤' || s === '<';
+      }
+      if (expectedDir === '>=') {
+        return s === '>=' || s === '≥' || s === '>';
+      }
+      return false;
+    }
+
+    /*************************************************************************
+     * 2. SECTIONS & ALL 23 PROBLEM TEMPLATES + INFINITE GENERATORS
+     *************************************************************************/
+    const SECTIONS = [
+      {
+        id: 'sec-1',
+        tag: '9.1',
+        title: '1. Sequence Convergence & Limits',
+        instructions: 'Find if each of the following sequences diverges or converges. If the sequence converges, what does it converge to? (Enter <code>DNE</code> if it diverges.)'
+      },
+      {
+        id: 'sec-2',
+        tag: '9.1',
+        title: '2. Monotonic & Bounded Sequences',
+        instructions: 'Consider the following sequences. Identify if they are monotonic and/or bounded. Use the result to identify convergent sequences, if applicable.'
+      },
+      {
+        id: 'sec-3',
+        tag: '9.2',
+        title: '3. Series Divergence Test',
+        instructions: 'State the test that proves the divergence of the following series and find the limit of its $n$-th term.'
+      },
+      {
+        id: 'sec-4',
+        tag: '9.3',
+        title: '4. p-Series, Geometric Series & Integral Test',
+        instructions: 'For each series, determine whether it is a <strong>p-series</strong>, a <strong>geometric</strong> series, or <strong>neither</strong>. Determine whether each converges or diverges (for those that are neither, use the integral test). If it is geometric and converges, find the sum (otherwise enter <code>DNE</code>).'
+      },
+      {
+        id: 'sec-5',
+        tag: '9.4',
+        title: '5. Limit Comparison Test',
+        instructions: 'Use the Limit Comparison Test by selecting an appropriate comparison benchmark series $\\sum b_n$ (e.g., a $p$-series) and determining whether the given series converges or diverges.'
+      },
+      {
+        id: 'sec-6',
+        tag: '9.4',
+        title: '6. Direct Comparison Test',
+        instructions: 'Use the Direct Comparison Test by specifying the inequality relation ($\\le$ or $\\ge$), a comparison benchmark term $b_n$, and whether the given series converges or diverges.'
+      },
+      {
+        id: 'sec-7',
+        tag: '9.2',
+        title: '7. Telescoping Series',
+        instructions: 'Write each of the following series in telescoping form $a_n = f(n) - f(n+1)$, identify whether the series converges or diverges, and find its sum if it converges (enter <code>DNE</code> if it diverges).'
+      }
+    ];
+
+    const PROBLEM_TEMPLATES = [
+      /* -------------------------------------------------------------------
+       * 1a. a_n = (n^3 + 1) / n^2
+       * ------------------------------------------------------------------- */
+      {
+        id: '1a',
+        sectionId: 'sec-1',
+        sectionTag: '9.1',
+        label: '1a',
+        initial() {
+          return {
+            latex: 'a_n = \\frac{n^3 + 1}{n^2}',
+            fields: [
+              { key: 'behavior', label: 'Behavior', placeholder: 'Converges or Diverges' },
+              { key: 'limit', label: 'Limit (if convergent)', placeholder: 'Enter exact value or DNE' }
+            ],
+            hints: [
+              'Compare the degree of the numerator ($3$) to the degree of the denominator ($2$).',
+              'Divide each term in the numerator by $n^2$ to rewrite $a_n$ as a sum of simpler powers of $n$.',
+              'Evaluate $\\lim_{n \\to \\infty} \\left(n + \\frac{1}{n^2}\\right)$ to decide whether the sequence approaches a finite number.'
+            ],
+            solution:
+              'Divide numerator and denominator by $n^2$: $$a_n = \\frac{n^3}{n^2} + \\frac{1}{n^2} = n + \\frac{1}{n^2}.$$ As $n \\to \\infty$, $n \\to \\infty$ and $\\frac{1}{n^2} \\to 0$, so $\\lim_{n \\to \\infty} a_n = \\infty$. Thus, the sequence <strong>diverges</strong> (Limit: <code>DNE</code>).',
+            expectedDisplay: 'Diverges | Limit: DNE',
+            check(ans) {
+              const bOk = matchBehavior(ans.behavior, 'diverges');
+              const lOk = isDNEorBlank(ans.limit);
+              if (bOk && lOk) {
+                return { correct: true, feedback: 'Correct! Since the numerator degree exceeds the denominator degree, the sequence diverges.' };
+              }
+              return { correct: false, feedback: 'Check the degree of the numerator vs. denominator as n → ∞.' };
+            }
+          };
+        },
+        generate() {
+          const p = randInt(3, 5);
+          const q = randInt(1, p - 1);
+          const c = randInt(1, 9);
+          const lead = randInt(1, 5);
+          const leadStr = lead === 1 ? '' : `${lead}`;
+          return {
+            latex: `a_n = \\frac{${leadStr}n^{${p}} + ${c}}{n^{${q}}}`,
+            fields: [
+              { key: 'behavior', label: 'Behavior', placeholder: 'Converges or Diverges' },
+              { key: 'limit', label: 'Limit (if convergent)', placeholder: 'Enter exact value or DNE' }
+            ],
+            hints: [
+              `Compare the degree of the numerator ($${p}$) with the degree of the denominator ($${q}$).`,
+              `Split the fraction by dividing each term by $n^{${q}}$.`,
+              `Determine the behavior of $${leadStr}n^{${p - q}} + \\frac{${c}}{n^{${q}}}$ as $n \\to \\infty$.`
+            ],
+            solution: `Rewrite $a_n = ${leadStr}n^{${p - q}} + \\frac{${c}}{n^{${q}}}$. Because $${p - q} \\ge 1$, the first term grows without bound as $n \\to \\infty$, so the sequence <strong>diverges</strong> (Limit: <code>DNE</code>).`,
+            expectedDisplay: 'Diverges | Limit: DNE',
+            check(ans) {
+              const bOk = matchBehavior(ans.behavior, 'diverges');
+              const lOk = isDNEorBlank(ans.limit);
+              if (bOk && lOk) {
+                return { correct: true, feedback: 'Correct! The higher-degree numerator grows without bound, so the sequence diverges.' };
+              }
+              return { correct: false, feedback: 'Compare the numerator and denominator degrees as n → ∞.' };
+            }
+          };
+        }
+      },
+
+      /* -------------------------------------------------------------------
+       * 1b. a_n = n / (n^2 + 1)
+       * ------------------------------------------------------------------- */
+      {
+        id: '1b',
+        sectionId: 'sec-1',
+        sectionTag: '9.1',
+        label: '1b',
+        initial() {
+          return {
+            latex: 'a_n = \\frac{n}{n^2 + 1}',
+            fields: [
+              { key: 'behavior', label: 'Behavior', placeholder: 'Converges or Diverges' },
+              { key: 'limit', label: 'Limit (if convergent)', placeholder: 'Enter exact value or DNE' }
+            ],
+            hints: [
+              'Compare the degree of the numerator ($1$) with the degree of the denominator ($2$).',
+              'Divide both numerator and denominator by the highest power of $n$ in the denominator ($n^2$).',
+              'Evaluate the limit of each resulting fraction $\\frac{1}{n^k}$ as $n \\to \\infty$.'
+            ],
+            solution:
+              'Divide top and bottom by $n^2$: $$\\lim_{n \\to \\infty} \\frac{\\frac{1}{n}}{1 + \\frac{1}{n^2}} = \\frac{0}{1 + 0} = 0.$$ Since the limit is finite, the sequence <strong>converges</strong> to $0$.',
+            expectedDisplay: 'Converges | Limit: 0',
+            check(ans) {
+              const bOk = matchBehavior(ans.behavior, 'converges');
+              const lOk = compareScalar(ans.limit, 0);
+              if (bOk && lOk) {
+                return { correct: true, feedback: 'Correct! The denominator grows faster than the numerator, so the sequence converges to 0.' };
+              }
+              return { correct: false, feedback: 'Divide numerator and denominator by n² and evaluate the limit as n → ∞.' };
+            }
+          };
+        },
+        generate() {
+          const p = randInt(1, 2);
+          const q = randInt(p + 1, p + 2);
+          const a = randInt(2, 8);
+          const c = randInt(1, 9);
+          const numStr = p === 1 ? `${a}n` : `${a}n^{${p}}`;
+          return {
+            latex: `a_n = \\frac{${numStr}}{n^{${q}} + ${c}}`,
+            fields: [
+              { key: 'behavior', label: 'Behavior', placeholder: 'Converges or Diverges' },
+              { key: 'limit', label: 'Limit (if convergent)', placeholder: 'Enter exact value or DNE' }
+            ],
+            hints: [
+              `Compare the numerator degree ($${p}$) with the denominator degree ($${q}$).`,
+              `Divide numerator and denominator by $n^{${q}}$.`,
+              `Take the limit as $n \\to \\infty$ of the simplified rational expression.`
+            ],
+            solution: `Dividing numerator and denominator by $n^{${q}}$ yields $$\\lim_{n \\to \\infty} \\frac{\\frac{${a}}{n^{${q - p}}}}{1 + \\frac{${c}}{n^{${q}}}} = \\frac{0}{1 + 0} = 0.$$ Hence the sequence <strong>converges</strong> to $0$.`,
+            expectedDisplay: 'Converges | Limit: 0',
+            check(ans) {
+              const bOk = matchBehavior(ans.behavior, 'converges');
+              const lOk = compareScalar(ans.limit, 0);
+              if (bOk && lOk) {
+                return { correct: true, feedback: 'Correct! Because the denominator degree is higher, the sequence converges to 0.' };
+              }
+              return { correct: false, feedback: 'Check the limit as n → ∞ when the denominator has a strictly higher degree.' };
+            }
+          };
+        }
+      },
+
+      /* -------------------------------------------------------------------
+       * 1c. a_n = 3 - 2 / (n^2 - 1)
+       * ------------------------------------------------------------------- */
+      {
+        id: '1c',
+        sectionId: 'sec-1',
+        sectionTag: '9.1',
+        label: '1c',
+        initial() {
+          return {
+            latex: 'a_n = 3 - \\frac{2}{n^2 - 1}',
+            fields: [
+              { key: 'behavior', label: 'Behavior', placeholder: 'Converges or Diverges' },
+              { key: 'limit', label: 'Limit (if convergent)', placeholder: 'Enter exact value or DNE' }
+            ],
+            hints: [
+              'Use the difference rule for limits: $\\lim_{n \\to \\infty} (c - b_n) = c - \\lim_{n \\to \\infty} b_n$.',
+              'As $n \\to \\infty$, the denominator $n^2 - 1$ grows without bound while the numerator remains constant.',
+              'Subtract the limit of the fractional term from the leading constant.'
+            ],
+            solution:
+              'As $n \\to \\infty$, $\\frac{2}{n^2 - 1} \\to 0$. Therefore, $$\\lim_{n \\to \\infty} \\left(3 - \\frac{2}{n^2 - 1}\\right) = 3 - 0 = 3.$$ The sequence <strong>converges</strong> to $3$.',
+            expectedDisplay: 'Converges | Limit: 3',
+            check(ans) {
+              const bOk = matchBehavior(ans.behavior, 'converges');
+              const lOk = compareScalar(ans.limit, 3);
+              if (bOk && lOk) {
+                return { correct: true, feedback: 'Spot on! The fraction vanishes as n → ∞, leaving the constant limit 3.' };
+              }
+              return { correct: false, feedback: 'Evaluate what happens to the fractional term as n → ∞.' };
+            }
+          };
+        },
+        generate() {
+          const c = randInt(2, 9);
+          const k = randInt(2, 7);
+          const d = randInt(1, 6);
+          const sign = randChoice(['+', '-']);
+          const p = randInt(2, 3);
+          return {
+            latex: `a_n = ${c} ${sign} \\frac{${k}}{n^{${p}} + ${d}}`,
+            fields: [
+              { key: 'behavior', label: 'Behavior', placeholder: 'Converges or Diverges' },
+              { key: 'limit', label: 'Limit (if convergent)', placeholder: 'Enter exact value or DNE' }
+            ],
+            hints: [
+              'Apply limit linearity: take the limit of the constant term and the fractional term separately.',
+              `What happens to $\\frac{${k}}{n^{${p}} + ${d}}$ as $n \\to \\infty$?`,
+              'Combine the constant term with the limit of the fraction.'
+            ],
+            solution: `Since $\\lim_{n \\to \\infty} \\frac{${k}}{n^{${p}} + ${d}} = 0$, we have $\\lim_{n \\to \\infty} a_n = ${c} ${sign} 0 = ${c}$. The sequence <strong>converges</strong> to $${c}$.`,
+            expectedDisplay: `Converges | Limit: ${c}`,
+            check(ans) {
+              const bOk = matchBehavior(ans.behavior, 'converges');
+              const lOk = compareScalar(ans.limit, c);
+              if (bOk && lOk) {
+                return { correct: true, feedback: `Correct! The fractional part approaches 0, so the sequence converges to ${c}.` };
+              }
+              return { correct: false, feedback: 'Check the limit of the constant term plus/minus the vanishing fraction.' };
+            }
+          };
+        }
+      },
+
+      /* -------------------------------------------------------------------
+       * 1d. a_n = sqrt(n+1) - sqrt(n)
+       * ------------------------------------------------------------------- */
+      {
+        id: '1d',
+        sectionId: 'sec-1',
+        sectionTag: '9.1',
+        label: '1d',
+        initial() {
+          return {
+            latex: 'a_n = \\sqrt{n+1} - \\sqrt{n}',
+            fields: [
+              { key: 'behavior', label: 'Behavior', placeholder: 'Converges or Diverges' },
+              { key: 'limit', label: 'Limit (if convergent)', placeholder: 'Enter exact value or DNE' }
+            ],
+            hints: [
+              'Direct substitution gives the indeterminate form $\\infty - \\infty$.',
+              'Rationalize the numerator by multiplying top and bottom by the conjugate $\\sqrt{n+1} + \\sqrt{n}$.',
+              'Simplify the numerator using $(A - B)(A + B) = A^2 - B^2$, then take the limit as $n \\to \\infty$.'
+            ],
+            solution:
+              'Multiply by the conjugate: $$a_n = (\\sqrt{n+1} - \\sqrt{n}) \\cdot \\frac{\\sqrt{n+1} + \\sqrt{n}}{\\sqrt{n+1} + \\sqrt{n}} = \\frac{(n+1) - n}{\\sqrt{n+1} + \\sqrt{n}} = \\frac{1}{\\sqrt{n+1} + \\sqrt{n}}.$$ As $n \\to \\infty$, the denominator approaches $\\infty$, so $\\lim_{n \\to \\infty} a_n = 0$. The sequence <strong>converges</strong> to $0$.',
+            expectedDisplay: 'Converges | Limit: 0',
+            check(ans) {
+              const bOk = matchBehavior(ans.behavior, 'converges');
+              const lOk = compareScalar(ans.limit, 0);
+              if (bOk && lOk) {
+                return { correct: true, feedback: 'Great job rationalizing with the conjugate! The limit is 0.' };
+              }
+              return { correct: false, feedback: 'Rationalize the numerator using the conjugate √(n+1) + √n before taking the limit.' };
+            }
+          };
+        },
+        generate() {
+          const k = randInt(2, 8);
+          return {
+            latex: `a_n = \\sqrt{n+${k}} - \\sqrt{n}`,
+            fields: [
+              { key: 'behavior', label: 'Behavior', placeholder: 'Converges or Diverges' },
+              { key: 'limit', label: 'Limit (if convergent)', placeholder: 'Enter exact value or DNE' }
+            ],
+            hints: [
+              'Notice that as $n \\to \\infty$, this has the indeterminate form $\\infty - \\infty$.',
+              `Multiply numerator and denominator by the conjugate $\\sqrt{n+${k}} + \\sqrt{n}$.`,
+              'After simplifying the numerator, examine the denominator as $n \\to \\infty$.'
+            ],
+            solution: `Rationalizing the numerator gives $$a_n = \\frac{(n+${k}) - n}{\\sqrt{n+${k}} + \\sqrt{n}} = \\frac{${k}}{\\sqrt{n+${k}} + \\sqrt{n}}.$$ As $n \\to \\infty$, the denominator grows without bound, so $\\lim_{n \\to \\infty} a_n = 0$. The sequence <strong>converges</strong> to $0$.`,
+            expectedDisplay: 'Converges | Limit: 0',
+            check(ans) {
+              const bOk = matchBehavior(ans.behavior, 'converges');
+              const lOk = compareScalar(ans.limit, 0);
+              if (bOk && lOk) {
+                return { correct: true, feedback: 'Correct! Rationalizing reveals a constant numerator over an unbounded denominator, converging to 0.' };
+              }
+              return { correct: false, feedback: 'Use the conjugate to eliminate the indeterminate ∞ - ∞ form.' };
+            }
+          };
+        }
+      },
+
+      /* -------------------------------------------------------------------
+       * 2a. a_n = (-2/3)^n
+       * ------------------------------------------------------------------- */
+      {
+        id: '2a',
+        sectionId: 'sec-2',
+        sectionTag: '9.1',
+        label: '2a',
+        initial() {
+          return {
+            latex: 'a_n = \\left(-\\frac{2}{3}\\right)^n',
+            fields: [
+              { key: 'mono', label: 'Monotonic?', placeholder: 'Yes or No' },
+              { key: 'bounded', label: 'Bounded?', placeholder: 'Yes or No' },
+              { key: 'behavior', label: 'Behavior', placeholder: 'Converges or Diverges' }
+            ],
+            hints: [
+              'Write out the first few terms ($n = 1, 2, 3, 4$) to check whether the terms consistently increase or decrease.',
+              'Check the absolute value $|a_n| = (2/3)^n$ for $n \\ge 1$ to find an upper and lower bound.',
+              'Even though the Monotonic Sequence Theorem does not directly apply, evaluate $\\lim_{n \\to \\infty} (-2/3)^n$ directly.'
+            ],
+            solution:
+              'The terms alternate in sign: $-\\frac{2}{3}, \\frac{4}{9}, -\\frac{8}{27}, \\dots$, so $a_n$ is <strong>not monotonic</strong> (<code>No</code>). However, $-\\frac{2}{3} \\le a_n \\le \\frac{4}{9}$ for all $n \\ge 1$, so it is <strong>bounded</strong> (<code>Yes</code>). Since $|r| = \\frac{2}{3} < 1$, $\\lim_{n \\to \\infty} a_n = 0$, so the sequence <strong>converges</strong>.',
+            expectedDisplay: 'Monotonic: No | Bounded: Yes | Converges',
+            check(ans) {
+              const mOk = matchYesNo(ans.mono, 'no');
+              const bndOk = matchYesNo(ans.bounded, 'yes');
+              const behOk = matchBehavior(ans.behavior, 'converges');
+              if (mOk && bndOk && behOk) {
+                return { correct: true, feedback: 'Correct! Alternating signs prevent monotonicity, but |r| < 1 keeps it bounded and convergent to 0.' };
+              }
+              return { correct: false, feedback: 'Check the sign pattern of the first 3 terms and compare |r| to 1.' };
+            }
+          };
+        },
+        generate() {
+          const pairs = [
+            [1, 2],
+            [1, 3],
+            [3, 4],
+            [2, 5],
+            [3, 5],
+            [4, 5]
+          ];
+          const [num, den] = randChoice(pairs);
+          return {
+            latex: `a_n = \\left(-\\frac{${num}}{${den}}\\right)^n`,
+            fields: [
+              { key: 'mono', label: 'Monotonic?', placeholder: 'Yes or No' },
+              { key: 'bounded', label: 'Bounded?', placeholder: 'Yes or No' },
+              { key: 'behavior', label: 'Behavior', placeholder: 'Converges or Diverges' }
+            ],
+            hints: [
+              'Evaluate $a_1, a_2, a_3$ to see if the sequence is non-decreasing or non-increasing.',
+              `Notice $|a_n| = \\left(\\frac{${num}}{${den}}\\right)^n \\le \\frac{${num}}{${den}}$ for all $n \\ge 1$.`,
+              `Because $|r| = \\frac{${num}}{${den}} < 1$, evaluate $\\lim_{n \\to \\infty} a_n$.`
+            ],
+            solution: `Because the base is negative, the signs alternate ($a_1 < 0, a_2 > 0, a_3 < 0$), so $a_n$ is <strong>not monotonic</strong> (<code>No</code>). Since $|a_n| \\le \\frac{${num}}{${den}}$, it is <strong>bounded</strong> (<code>Yes</code>), and since $|r| < 1$, $\\lim_{n \\to \\infty} a_n = 0$, so it <strong>converges</strong>.`,
+            expectedDisplay: 'Monotonic: No | Bounded: Yes | Converges',
+            check(ans) {
+              const mOk = matchYesNo(ans.mono, 'no');
+              const bndOk = matchYesNo(ans.bounded, 'yes');
+              const behOk = matchBehavior(ans.behavior, 'converges');
+              if (mOk && bndOk && behOk) {
+                return { correct: true, feedback: 'Correct! Alternating geometric sequences with |r| < 1 are non-monotonic, bounded, and convergent.' };
+              }
+              return { correct: false, feedback: 'Check monotonicity (alternating signs), boundedness, and |r| < 1.' };
+            }
+          };
+        }
+      },
+
+      /* -------------------------------------------------------------------
+       * 2b. a_n = 5 - 1/n^2
+       * ------------------------------------------------------------------- */
+      {
+        id: '2b',
+        sectionId: 'sec-2',
+        sectionTag: '9.1',
+        label: '2b',
+        initial() {
+          return {
+            latex: 'a_n = 5 - \\frac{1}{n^2}',
+            fields: [
+              { key: 'mono', label: 'Monotonic?', placeholder: 'Yes or No' },
+              { key: 'bounded', label: 'Bounded?', placeholder: 'Yes or No' },
+              { key: 'behavior', label: 'Behavior', placeholder: 'Converges or Diverges' }
+            ],
+            hints: [
+              'As $n$ increases, $\\frac{1}{n^2}$ decreases, so subtracting a smaller positive number makes $a_n$ strictly increase.',
+              'For $n \\ge 1$, determine the smallest value $a_1$ and an upper bound that $a_n$ never exceeds.',
+              'Apply the Monotonic Sequence Theorem: every bounded, monotonic sequence converges.'
+            ],
+            solution:
+              'Since $n+1 > n \\ge 1$, $\\frac{1}{(n+1)^2} < \\frac{1}{n^2}$, so $a_{n+1} > a_n$ for all $n \\ge 1$ (<strong>monotonic</strong>: <code>Yes</code>). Also, $4 \\le a_n < 5$ for all $n \\ge 1$ (<strong>bounded</strong>: <code>Yes</code>). By the Monotonic Sequence Theorem, the sequence <strong>converges</strong> (to $5$).',
+            expectedDisplay: 'Monotonic: Yes | Bounded: Yes | Converges',
+            check(ans) {
+              const mOk = matchYesNo(ans.mono, 'yes');
+              const bndOk = matchYesNo(ans.bounded, 'yes');
+              const behOk = matchBehavior(ans.behavior, 'converges');
+              if (mOk && bndOk && behOk) {
+                return { correct: true, feedback: 'Correct! Strictly increasing and bounded between 4 and 5, so it converges by the Monotonic Sequence Theorem.' };
+              }
+              return { correct: false, feedback: 'Check whether a_{n+1} > a_n for all n ≥ 1 and find lower/upper bounds.' };
+            }
+          };
+        },
+        generate() {
+          const c = randInt(3, 9);
+          const k = randInt(1, 5);
+          const p = randInt(1, 3);
+          const denStr = p === 1 ? 'n' : `n^{${p}}`;
+          return {
+            latex: `a_n = ${c} - \\frac{${k}}{${denStr}}`,
+            fields: [
+              { key: 'mono', label: 'Monotonic?', placeholder: 'Yes or No' },
+              { key: 'bounded', label: 'Bounded?', placeholder: 'Yes or No' },
+              { key: 'behavior', label: 'Behavior', placeholder: 'Converges or Diverges' }
+            ],
+            hints: [
+              `Compare $a_{n+1}$ and $a_n$: since $\\frac{${k}}{(n+1)^{${p}}} < \\frac{${k}}{${denStr}}$, is $a_n$ strictly increasing?`,
+              `For all $n \\ge 1$, notice $a_1 \\le a_n < ${c}$.`,
+              'Apply the Monotonic Sequence Theorem.'
+            ],
+            solution: `Because $\\frac{${k}}{${denStr}}$ is positive and strictly decreasing for $n \\ge 1$, $a_n = ${c} - \\frac{${k}}{${denStr}}$ is strictly increasing (<strong>monotonic</strong>: <code>Yes</code>). Moreover, $${c - k} \\le a_n < ${c}$, so it is <strong>bounded</strong> (<code>Yes</code>). By the Monotonic Sequence Theorem, it <strong>converges</strong>.`,
+            expectedDisplay: 'Monotonic: Yes | Bounded: Yes | Converges',
+            check(ans) {
+              const mOk = matchYesNo(ans.mono, 'yes');
+              const bndOk = matchYesNo(ans.bounded, 'yes');
+              const behOk = matchBehavior(ans.behavior, 'converges');
+              if (mOk && bndOk && behOk) {
+                return { correct: true, feedback: 'Correct! Increasing and bounded, so it converges by the Monotonic Sequence Theorem.' };
+              }
+              return { correct: false, feedback: 'Verify monotonicity (increasing) and boundedness (a_1 ≤ a_n < C).' };
+            }
+          };
+        }
+      },
+
+      /* -------------------------------------------------------------------
+       * 3. sum_{n=1}^inf (10n^2 + 3n + 7) / (2n^2 - 6)
+       * ------------------------------------------------------------------- */
+      {
+        id: '3',
+        sectionId: 'sec-3',
+        sectionTag: '9.2',
+        label: '3',
+        initial() {
+          return {
+            latex: '\\sum_{n=1}^{\\infty} \\frac{10n^2 + 3n + 7}{2n^2 - 6}',
+            fields: [
+              { key: 'test', label: 'Convergence/Divergence Test', placeholder: 'Name the test' },
+              { key: 'limit', label: 'Limit of a_n as n → ∞', placeholder: 'Enter exact value or DNE' }
+            ],
+            hints: [
+              'First check whether the $n$-th term $a_n$ approaches $0$ as $n \\to \\infty$.',
+              'Compare the leading coefficients of the numerator and denominator (both have degree $2$).',
+              'Recall the theorem: if $\\lim_{n \\to \\infty} a_n \\ne 0$, then $\\sum_{n=1}^{\\infty} a_n$ diverges.'
+            ],
+            solution:
+              'By the <strong>$n$-th Term Test for Divergence</strong> (Divergence Test), $$\\lim_{n \\to \\infty} \\frac{10n^2 + 3n + 7}{2n^2 - 6} = \\frac{10}{2} = 5 \\ne 0.$$ Since the limit of the $n$-th term is not zero, the series diverges.',
+            expectedDisplay: 'nth-Term Test (Divergence Test) | Limit: 5',
+            check(ans) {
+              const tOk = matchNthTermTest(ans.test);
+              const lOk = compareScalar(ans.limit, 5);
+              if (tOk && lOk) {
+                return { correct: true, feedback: 'Correct! By the nth-Term Test for Divergence, lim a_n = 5 ≠ 0, so the series diverges.' };
+              }
+              return { correct: false, feedback: 'State the nth-Term Test (Divergence Test) and compute the ratio of leading coefficients.' };
+            }
+          };
+        },
+        generate() {
+          const denLead = randInt(2, 6);
+          const mult = randInt(2, 7);
+          const numLead = denLead * mult;
+          const b = randInt(1, 9);
+          const c = randInt(1, 9);
+          const d = randInt(2, 8);
+          return {
+            latex: `\\sum_{n=1}^{\\infty} \\frac{${numLead}n^2 + ${b}n + ${c}}{${denLead}n^2 - ${d}}`,
+            fields: [
+              { key: 'test', label: 'Convergence/Divergence Test', placeholder: 'Name the test' },
+              { key: 'limit', label: 'Limit of a_n as n → ∞', placeholder: 'Enter exact value or DNE' }
+            ],
+            hints: [
+              'Check $\\lim_{n \\to \\infty} a_n$ before trying any complicated series tests.',
+              `Divide numerator and denominator by $n^2$ to find $\\lim_{n \\to \\infty} a_n$.`,
+              'Which test concludes divergence immediately whenever $\\lim_{n \\to \\infty} a_n \\ne 0$?'
+            ],
+            solution: `Using the <strong>$n$-th Term Test for Divergence</strong>, $$\\lim_{n \\to \\infty} \\frac{${numLead}n^2 + ${b}n + ${c}}{${denLead}n^2 - ${d}} = \\frac{${numLead}}{${denLead}} = ${mult} \\ne 0.$$ Therefore the series diverges.`,
+            expectedDisplay: `nth-Term Test (Divergence Test) | Limit: ${mult}`,
+            check(ans) {
+              const tOk = matchNthTermTest(ans.test);
+              const lOk = compareScalar(ans.limit, mult);
+              if (tOk && lOk) {
+                return { correct: true, feedback: `Correct! By the nth-Term Test, lim a_n = ${mult} ≠ 0, proving divergence.` };
+              }
+              return { correct: false, feedback: 'Check the test name (nth-Term / Divergence Test) and the limit of a_n.' };
+            }
+          };
+        }
+      },
+
+      /* -------------------------------------------------------------------
+       * 4a. sum_{n=1}^inf 5 / n^2
+       * ------------------------------------------------------------------- */
+      {
+        id: '4a',
+        sectionId: 'sec-4',
+        sectionTag: '9.3',
+        label: '4a',
+        initial() {
+          return {
+            latex: '\\sum_{n=1}^{\\infty} \\frac{5}{n^2}',
+            fields: [
+              { key: 'type', label: 'Series Type', placeholder: 'p-series, geometric, or neither' },
+              { key: 'behavior', label: 'Behavior', placeholder: 'Converges or Diverges' },
+              { key: 'sum', label: 'Geometric Sum (if applicable)', placeholder: 'Enter exact sum or DNE' }
+            ],
+            hints: [
+              'Factor out the constant $5$: $5 \\sum_{n=1}^{\\infty} \\frac{1}{n^p}$.',
+              'Identify the exponent $p$ in the denominator and compare $p$ to $1$.',
+              'Remember: only geometric series require a closed-form sum here (enter <code>DNE</code> for non-geometric series).'
+            ],
+            solution:
+              'This is a constant multiple of a <strong>$p$-series</strong> with $p = 2$. Since $p = 2 > 1$, the series <strong>converges</strong>. Because it is not geometric, enter <code>DNE</code> for the geometric sum.',
+            expectedDisplay: 'p-series | Converges | Sum: DNE',
+            check(ans) {
+              const tOk = matchSeriesType(ans.type, 'p-series');
+              const bOk = matchBehavior(ans.behavior, 'converges');
+              const sOk = isDNEorBlank(ans.sum);
+              if (tOk && bOk && sOk) {
+                return { correct: true, feedback: 'Correct! It is a p-series with p = 2 > 1, so it converges.' };
+              }
+              return { correct: false, feedback: 'Identify the series type (p-series), compare p to 1, and enter DNE for the geometric sum.' };
+            }
+          };
+        },
+        generate() {
+          const c = randInt(2, 9);
+          const p = randInt(2, 5);
+          return {
+            latex: `\\sum_{n=1}^{\\infty} \\frac{${c}}{n^{${p}}}`,
+            fields: [
+              { key: 'type', label: 'Series Type', placeholder: 'p-series, geometric, or neither' },
+              { key: 'behavior', label: 'Behavior', placeholder: 'Converges or Diverges' },
+              { key: 'sum', label: 'Geometric Sum (if applicable)', placeholder: 'Enter exact sum or DNE' }
+            ],
+            hints: [
+              `Rewrite as $${c} \\sum_{n=1}^{\\infty} \\frac{1}{n^{${p}}}$.`,
+              `For a $p$-series $\\sum \\frac{1}{n^p}$, convergence occurs when $p > 1$.`,
+              'Since this is a $p$-series (not geometric), leave the geometric sum as <code>DNE</code>.'
+            ],
+            solution: `This is a <strong>$p$-series</strong> with $p = ${p} > 1$, so it <strong>converges</strong>. (Geometric sum: <code>DNE</code>.)`,
+            expectedDisplay: 'p-series | Converges | Sum: DNE',
+            check(ans) {
+              const tOk = matchSeriesType(ans.type, 'p-series');
+              const bOk = matchBehavior(ans.behavior, 'converges');
+              const sOk = isDNEorBlank(ans.sum);
+              if (tOk && bOk && sOk) {
+                return { correct: true, feedback: `Correct! p-series with p = ${p} > 1 converges.` };
+              }
+              return { correct: false, feedback: 'Verify the series type (p-series), behavior (converges), and sum (DNE).' };
+            }
+          };
+        }
+      },
+
+      /* -------------------------------------------------------------------
+       * 4b. sum_{n=1}^inf (5/2)^n
+       * ------------------------------------------------------------------- */
+      {
+        id: '4b',
+        sectionId: 'sec-4',
+        sectionTag: '9.3',
+        label: '4b',
+        initial() {
+          return {
+            latex: '\\sum_{n=1}^{\\infty} \\left(\\frac{5}{2}\\right)^n',
+            fields: [
+              { key: 'type', label: 'Series Type', placeholder: 'p-series, geometric, or neither' },
+              { key: 'behavior', label: 'Behavior', placeholder: 'Converges or Diverges' },
+              { key: 'sum', label: 'Geometric Sum (if applicable)', placeholder: 'Enter exact sum or DNE' }
+            ],
+            hints: [
+              'Notice the variable $n$ is in the exponent, with a constant base $r$.',
+              'Compare $|r|$ to $1$: a geometric series converges if and only if $|r| < 1$.',
+              'If a geometric series diverges, its sum is <code>DNE</code>.'
+            ],
+            solution:
+              'This is a <strong>geometric</strong> series with common ratio $r = \\frac{5}{2}$. Because $|r| = \\frac{5}{2} \\ge 1$, the series <strong>diverges</strong> (Sum: <code>DNE</code>).',
+            expectedDisplay: 'geometric | Diverges | Sum: DNE',
+            check(ans) {
+              const tOk = matchSeriesType(ans.type, 'geometric');
+              const bOk = matchBehavior(ans.behavior, 'diverges');
+              const sOk = isDNEorBlank(ans.sum);
+              if (tOk && bOk && sOk) {
+                return { correct: true, feedback: 'Correct! Geometric series with |r| = 5/2 ≥ 1 diverges.' };
+              }
+              return { correct: false, feedback: 'Check the series type (geometric) and compare |r| to 1.' };
+            }
+          };
+        },
+        generate() {
+          const den = randInt(2, 5);
+          const num = den + randInt(1, 4);
+          const g = gcd(num, den);
+          const rn = num / g;
+          const rd = den / g;
+          return {
+            latex: `\\sum_{n=1}^{\\infty} \\left(\\frac{${rn}}{${rd}}\\right)^n`,
+            fields: [
+              { key: 'type', label: 'Series Type', placeholder: 'p-series, geometric, or neither' },
+              { key: 'behavior', label: 'Behavior', placeholder: 'Converges or Diverges' },
+              { key: 'sum', label: 'Geometric Sum (if applicable)', placeholder: 'Enter exact sum or DNE' }
+            ],
+            hints: [
+              'The index $n$ appears as the exponent of a constant ratio $r$.',
+              `Compare $|r| = \\frac{${rn}}{${rd}}$ with $1$.`,
+              'A geometric series with $|r| \\ge 1$ diverges, so its sum is <code>DNE</code>.'
+            ],
+            solution: `This is a <strong>geometric</strong> series with $r = \\frac{${rn}}{${rd}}$. Since $|r| > 1$, it <strong>diverges</strong> (Sum: <code>DNE</code>).`,
+            expectedDisplay: 'geometric | Diverges | Sum: DNE',
+            check(ans) {
+              const tOk = matchSeriesType(ans.type, 'geometric');
+              const bOk = matchBehavior(ans.behavior, 'diverges');
+              const sOk = isDNEorBlank(ans.sum);
+              if (tOk && bOk && sOk) {
+                return { correct: true, feedback: 'Correct! Since |r| > 1, this geometric series diverges.' };
+              }
+              return { correct: false, feedback: 'Identify as geometric and check whether |r| < 1.' };
+            }
+          };
+        }
+      },
+
+      /* -------------------------------------------------------------------
+       * 4c. sum_{n=1}^inf 5 / 2^n
+       * ------------------------------------------------------------------- */
+      {
+        id: '4c',
+        sectionId: 'sec-4',
+        sectionTag: '9.3',
+        label: '4c',
+        initial() {
+          return {
+            latex: '\\sum_{n=1}^{\\infty} \\frac{5}{2^n}',
+            fields: [
+              { key: 'type', label: 'Series Type', placeholder: 'p-series, geometric, or neither' },
+              { key: 'behavior', label: 'Behavior', placeholder: 'Converges or Diverges' },
+              { key: 'sum', label: 'Geometric Sum (if applicable)', placeholder: 'Enter exact sum or DNE' }
+            ],
+            hints: [
+              'Rewrite $\\frac{5}{2^n}$ as $5 \\left(\\frac{1}{2}\\right)^n$ to identify the series type and common ratio $r$.',
+              'Be careful with the starting index $n = 1$: find the first term $a_1$ by plugging $n = 1$ into the expression.',
+              'Use the convergent geometric sum formula $S = \\frac{a_1}{1 - r}$.'
+            ],
+            solution:
+              'Rewrite as $\\sum_{n=1}^{\\infty} 5\\left(\\frac{1}{2}\\right)^n$. This is a <strong>geometric</strong> series with $r = \\frac{1}{2}$ ($|r| < 1$, so it <strong>converges</strong>) and first term $a_1 = \\frac{5}{2}$. Thus, $$S = \\frac{a_1}{1 - r} = \\frac{5/2}{1 - 1/2} = 5.$$',
+            expectedDisplay: 'geometric | Converges | Sum: 5',
+            check(ans) {
+              const tOk = matchSeriesType(ans.type, 'geometric');
+              const bOk = matchBehavior(ans.behavior, 'converges');
+              const sOk = compareScalar(ans.sum, 5);
+              if (tOk && bOk && sOk) {
+                return { correct: true, feedback: 'Spot on! Geometric series with a₁ = 5/2 and r = 1/2 converges to 5.' };
+              }
+              return { correct: false, feedback: 'Remember that the sum starts at n = 1, so a₁ = 5/2 in S = a₁ / (1 - r).' };
+            }
+          };
+        },
+        generate() {
+          const c = randInt(2, 9);
+          const b = randInt(2, 5);
+          const sumFrac = formatFrac(c, b - 1);
+          const sumLatex = formatFracLatex(c, b - 1);
+          return {
+            latex: `\\sum_{n=1}^{\\infty} \\frac{${c}}{${b}^n}`,
+            fields: [
+              { key: 'type', label: 'Series Type', placeholder: 'p-series, geometric, or neither' },
+              { key: 'behavior', label: 'Behavior', placeholder: 'Converges or Diverges' },
+              { key: 'sum', label: 'Geometric Sum (if applicable)', placeholder: 'Enter exact sum or DNE' }
+            ],
+            hints: [
+              `Rewrite as $\\sum_{n=1}^{\\infty} ${c}\\left(\\frac{1}{${b}}\\right)^n$.`,
+              `Find the first term $a_1$ when $n = 1$, and identify the common ratio $r = \\frac{1}{${b}}$.`,
+              'Compute $S = \\frac{a_1}{1 - r}$.'
+            ],
+            solution: `This is a <strong>geometric</strong> series with $a_1 = \\frac{${c}}{${b}}$ and $r = \\frac{1}{${b}}$. Since $|r| < 1$, it <strong>converges</strong> to $$S = \\frac{${c}/${b}}{1 - 1/${b}} = ${sumLatex}.$$`,
+            expectedDisplay: `geometric | Converges | Sum: ${sumFrac}`,
+            check(ans) {
+              const tOk = matchSeriesType(ans.type, 'geometric');
+              const bOk = matchBehavior(ans.behavior, 'converges');
+              const sOk = compareScalar(ans.sum, sumFrac);
+              if (tOk && bOk && sOk) {
+                return { correct: true, feedback: `Correct! Convergent geometric series with sum ${sumFrac}.` };
+              }
+              return { correct: false, feedback: 'Check S = a₁ / (1 - r) using the n = 1 term as a₁.' };
+            }
+          };
+        }
+      },
+
+      /* -------------------------------------------------------------------
+       * 4d. sum_{n=1}^inf 2n / (n^2 + 1)
+       * ------------------------------------------------------------------- */
+      {
+        id: '4d',
+        sectionId: 'sec-4',
+        sectionTag: '9.3',
+        label: '4d',
+        initial() {
+          return {
+            latex: '\\sum_{n=1}^{\\infty} \\frac{2n}{n^2 + 1}',
+            fields: [
+              { key: 'type', label: 'Series Type', placeholder: 'p-series, geometric, or neither' },
+              { key: 'behavior', label: 'Behavior', placeholder: 'Converges or Diverges' },
+              { key: 'sum', label: 'Geometric Sum (if applicable)', placeholder: 'Enter exact sum or DNE' }
+            ],
+            hints: [
+              'Because of the $+1$ in the denominator, this is neither a pure $p$-series nor a geometric series.',
+              'Set up the Integral Test: $f(x) = \\frac{2x}{x^2 + 1}$ is continuous, positive, and decreasing on $[1, \\infty)$.',
+              'Use $u$-substitution with $u = x^2 + 1$ ($du = 2x\\,dx$) to evaluate $\\int_1^{\\infty} \\frac{2x}{x^2 + 1}\\,dx$.'
+            ],
+            solution:
+              'This is <strong>neither</strong> a $p$-series nor geometric. By the Integral Test, $$\\int_1^{\\infty} \\frac{2x}{x^2 + 1}\\,dx = \\lim_{b \\to \\infty} \\Big[\\ln(x^2 + 1)\\Big]_1^b = \\lim_{b \\to \\infty} (\\ln(b^2 + 1) - \\ln 2) = \\infty.$$ Since the improper integral diverges, the series <strong>diverges</strong> (Sum: <code>DNE</code>).',
+            expectedDisplay: 'neither | Diverges | Sum: DNE',
+            check(ans) {
+              const tOk = matchSeriesType(ans.type, 'neither');
+              const bOk = matchBehavior(ans.behavior, 'diverges');
+              const sOk = isDNEorBlank(ans.sum);
+              if (tOk && bOk && sOk) {
+                return { correct: true, feedback: 'Correct! Neither p-series nor geometric; the Integral Test yields ln(x²+1) → ∞, so it diverges.' };
+              }
+              return { correct: false, feedback: 'Classify as neither and apply the Integral Test using u = x² + 1.' };
+            }
+          };
+        },
+        generate() {
+          const p = randInt(2, 3);
+          const k = randInt(1, 6);
+          const numCoeff = p;
+          return {
+            latex: `\\sum_{n=1}^{\\infty} \\frac{${numCoeff}n^{${p - 1}}}{n^{${p}} + ${k}}`,
+            fields: [
+              { key: 'type', label: 'Series Type', placeholder: 'p-series, geometric, or neither' },
+              { key: 'behavior', label: 'Behavior', placeholder: 'Converges or Diverges' },
+              { key: 'sum', label: 'Geometric Sum (if applicable)', placeholder: 'Enter exact sum or DNE' }
+            ],
+            hints: [
+              'The $+ ' + k + '$ in the denominator means it is neither a pure $p$-series nor a geometric series.',
+              `Apply the Integral Test to $f(x) = \\frac{${numCoeff}x^{${p - 1}}}{x^{${p}} + ${k}}$ using $u = x^{${p}} + ${k}$.`,
+              'Check whether $\\ln(b^{' + p + '} + ' + k + ')$ approaches a finite number as $b \\to \\infty$.'
+            ],
+            solution: `This is <strong>neither</strong>. By the Integral Test with $u = x^{${p}} + ${k}$, $$\\int_1^{\\infty} \\frac{${numCoeff}x^{${p - 1}}}{x^{${p}} + ${k}}\\,dx = \\lim_{b \\to \\infty} \\Big[\\ln(x^{${p}} + ${k})\\Big]_1^b = \\infty.$$ Hence the series <strong>diverges</strong> (Sum: <code>DNE</code>).`,
+            expectedDisplay: 'neither | Diverges | Sum: DNE',
+            check(ans) {
+              const tOk = matchSeriesType(ans.type, 'neither');
+              const bOk = matchBehavior(ans.behavior, 'diverges');
+              const sOk = isDNEorBlank(ans.sum);
+              if (tOk && bOk && sOk) {
+                return { correct: true, feedback: 'Correct! By the Integral Test, the logarithmic antiderivative diverges to ∞.' };
+              }
+              return { correct: false, feedback: 'Classify as neither and evaluate the improper integral via u-substitution.' };
+            }
+          };
+        }
+      },
+
+      /* -------------------------------------------------------------------
+       * 4e. sum_{n=1}^inf ln(n) / n
+       * ------------------------------------------------------------------- */
+      {
+        id: '4e',
+        sectionId: 'sec-4',
+        sectionTag: '9.3',
+        label: '4e',
+        initial() {
+          return {
+            latex: '\\sum_{n=1}^{\\infty} \\frac{\\ln(n)}{n}',
+            fields: [
+              { key: 'type', label: 'Series Type', placeholder: 'p-series, geometric, or neither' },
+              { key: 'behavior', label: 'Behavior', placeholder: 'Converges or Diverges' },
+              { key: 'sum', label: 'Geometric Sum (if applicable)', placeholder: 'Enter exact sum or DNE' }
+            ],
+            hints: [
+              'Because of the $\\ln(n)$ factor, this is neither a $p$-series nor a geometric series.',
+              'Apply the Integral Test on $[3, \\infty)$ (where $f(x) = \\frac{\\ln x}{x}$ is positive and decreasing) using $u = \\ln x$, $du = \\frac{1}{x}\\,dx$.',
+              'Evaluate $\\lim_{b \\to \\infty} \\left[\\frac{1}{2}(\\ln x)^2\\right]_3^b$.'
+            ],
+            solution:
+              'This is <strong>neither</strong>. For $x \\ge 3$, $f(x) = \\frac{\\ln x}{x}$ is positive, continuous, and decreasing. By the Integral Test with $u = \\ln x$, $$\\int_3^{\\infty} \\frac{\\ln x}{x}\\,dx = \\lim_{b \\to \\infty} \\left[\\frac{(\\ln x)^2}{2}\\right]_3^b = \\infty.$$ Thus the series <strong>diverges</strong> (Sum: <code>DNE</code>).',
+            expectedDisplay: 'neither | Diverges | Sum: DNE',
+            check(ans) {
+              const tOk = matchSeriesType(ans.type, 'neither');
+              const bOk = matchBehavior(ans.behavior, 'diverges');
+              const sOk = isDNEorBlank(ans.sum);
+              if (tOk && bOk && sOk) {
+                return { correct: true, feedback: 'Correct! Neither p-series nor geometric; the Integral Test shows it diverges.' };
+              }
+              return { correct: false, feedback: 'Classify as neither and integrate (ln x)/x with u = ln x.' };
+            }
+          };
+        },
+        generate() {
+          const p = randChoice([2, 3]);
+          return {
+            latex: `\\sum_{n=1}^{\\infty} \\frac{(\\ln n)^{${p}}}{n}`,
+            fields: [
+              { key: 'type', label: 'Series Type', placeholder: 'p-series, geometric, or neither' },
+              { key: 'behavior', label: 'Behavior', placeholder: 'Converges or Diverges' },
+              { key: 'sum', label: 'Geometric Sum (if applicable)', placeholder: 'Enter exact sum or DNE' }
+            ],
+            hints: [
+              'This involves powers of $\\ln n$, so it is neither a $p$-series nor a geometric series.',
+              `Use the Integral Test with substitution $u = \\ln x$, $du = \\frac{1}{x}\\,dx$.`,
+              `Examine $\\frac{(\\ln b)^{${p + 1}}}{${p + 1}}$ as $b \\to \\infty$.`
+            ],
+            solution: `This is <strong>neither</strong>. By the Integral Test with $u = \\ln x$, $$\\int_e^{\\infty} \\frac{(\\ln x)^{${p}}}{x}\\,dx = \\lim_{b \\to \\infty} \\left[\\frac{(\\ln x)^{${p + 1}}}{${p + 1}}\\right]_e^b = \\infty.$$ Hence the series <strong>diverges</strong> (Sum: <code>DNE</code>).`,
+            expectedDisplay: 'neither | Diverges | Sum: DNE',
+            check(ans) {
+              const tOk = matchSeriesType(ans.type, 'neither');
+              const bOk = matchBehavior(ans.behavior, 'diverges');
+              const sOk = isDNEorBlank(ans.sum);
+              if (tOk && bOk && sOk) {
+                return { correct: true, feedback: 'Correct! The Integral Test shows this logarithmic series diverges.' };
+              }
+              return { correct: false, feedback: 'Classify as neither and use u = ln x in the Integral Test.' };
+            }
+          };
+        }
+      },
+
+      /* -------------------------------------------------------------------
+       * 4f. sum_{n=1}^inf 1 / n^pi
+       * ------------------------------------------------------------------- */
+      {
+        id: '4f',
+        sectionId: 'sec-4',
+        sectionTag: '9.3',
+        label: '4f',
+        initial() {
+          return {
+            latex: '\\sum_{n=1}^{\\infty} \\frac{1}{n^{\\pi}}',
+            fields: [
+              { key: 'type', label: 'Series Type', placeholder: 'p-series, geometric, or neither' },
+              { key: 'behavior', label: 'Behavior', placeholder: 'Converges or Diverges' },
+              { key: 'sum', label: 'Geometric Sum (if applicable)', placeholder: 'Enter exact sum or DNE' }
+            ],
+            hints: [
+              'Notice the base is the variable $n$ and the exponent $\\pi \\approx 3.14159$ is constant.',
+              'Compare the constant exponent $p = \\pi$ with $1$.',
+              'Because it is a $p$-series (not geometric), enter <code>DNE</code> for the geometric sum.'
+            ],
+            solution:
+              'Here the base is $n$ and the exponent is the constant $p = \\pi \\approx 3.14159$. Thus it is a <strong>$p$-series</strong> with $p = \\pi > 1$, so it <strong>converges</strong> (Geometric sum: <code>DNE</code>).',
+            expectedDisplay: 'p-series | Converges | Sum: DNE',
+            check(ans) {
+              const tOk = matchSeriesType(ans.type, 'p-series');
+              const bOk = matchBehavior(ans.behavior, 'converges');
+              const sOk = isDNEorBlank(ans.sum);
+              if (tOk && bOk && sOk) {
+                return { correct: true, feedback: 'Correct! Since the base is n and exponent π > 1, it is a convergent p-series.' };
+              }
+              return { correct: false, feedback: 'Notice that n is in the base and π is a constant exponent (> 1).' };
+            }
+          };
+        },
+        generate() {
+          const consts = [
+            { tex: 'e', val: 'e \\approx 2.718' },
+            { tex: '\\sqrt{5}', val: '\\sqrt{5} \\approx 2.236' },
+            { tex: '\\sqrt{10}', val: '\\sqrt{10} \\approx 3.162' },
+            { tex: '2\\pi', val: '2\\pi \\approx 6.283' }
+          ];
+          const chosen = randChoice(consts);
+          return {
+            latex: `\\sum_{n=1}^{\\infty} \\frac{1}{n^{${chosen.tex}}}`,
+            fields: [
+              { key: 'type', label: 'Series Type', placeholder: 'p-series, geometric, or neither' },
+              { key: 'behavior', label: 'Behavior', placeholder: 'Converges or Diverges' },
+              { key: 'sum', label: 'Geometric Sum (if applicable)', placeholder: 'Enter exact sum or DNE' }
+            ],
+            hints: [
+              'Check whether $n$ is in the base or in the exponent.',
+              `Compare the constant exponent $p = ${chosen.val}$ with $1$.`,
+              'Enter <code>DNE</code> for the geometric sum.'
+            ],
+            solution: `This has the form $\\sum \\frac{1}{n^p}$ with $p = ${chosen.val} > 1$, so it is a <strong>$p$-series</strong> that <strong>converges</strong> (Sum: <code>DNE</code>).`,
+            expectedDisplay: 'p-series | Converges | Sum: DNE',
+            check(ans) {
+              const tOk = matchSeriesType(ans.type, 'p-series');
+              const bOk = matchBehavior(ans.behavior, 'converges');
+              const sOk = isDNEorBlank(ans.sum);
+              if (tOk && bOk && sOk) {
+                return { correct: true, feedback: 'Correct! Constant exponent p > 1 with base n makes it a convergent p-series.' };
+              }
+              return { correct: false, feedback: 'Check the series type (p-series) and compare p to 1.' };
+            }
+          };
+        }
+      },
+
+      /* -------------------------------------------------------------------
+       * 4g. sum_{n=1}^inf 1 / cbrt(n^2)
+       * ------------------------------------------------------------------- */
+      {
+        id: '4g',
+        sectionId: 'sec-4',
+        sectionTag: '9.3',
+        label: '4g',
+        initial() {
+          return {
+            latex: '\\sum_{n=1}^{\\infty} \\frac{1}{\\sqrt[3]{n^2}}',
+            fields: [
+              { key: 'type', label: 'Series Type', placeholder: 'p-series, geometric, or neither' },
+              { key: 'behavior', label: 'Behavior', placeholder: 'Converges or Diverges' },
+              { key: 'sum', label: 'Geometric Sum (if applicable)', placeholder: 'Enter exact sum or DNE' }
+            ],
+            hints: [
+              'Convert the radical $\\sqrt[3]{n^2}$ into a rational exponent $n^p$.',
+              'Compare the fractional exponent $p$ with $1$.',
+              'A $p$-series converges if and only if $p > 1$.'
+            ],
+            solution:
+              'Rewrite $\\frac{1}{\\sqrt[3]{n^2}} = \\frac{1}{n^{2/3}}$. This is a <strong>$p$-series</strong> with $p = \\frac{2}{3} \\le 1$, so it <strong>diverges</strong> (Sum: <code>DNE</code>).',
+            expectedDisplay: 'p-series | Diverges | Sum: DNE',
+            check(ans) {
+              const tOk = matchSeriesType(ans.type, 'p-series');
+              const bOk = matchBehavior(ans.behavior, 'diverges');
+              const sOk = isDNEorBlank(ans.sum);
+              if (tOk && bOk && sOk) {
+                return { correct: true, feedback: 'Correct! p = 2/3 ≤ 1, so this p-series diverges.' };
+              }
+              return { correct: false, feedback: 'Rewrite the cube root as a fractional power p and compare p to 1.' };
+            }
+          };
+        },
+        generate() {
+          const root = randInt(3, 5);
+          const pow = randInt(1, root - 1);
+          const radStr = pow === 1 ? `\\sqrt[${root}]{n}` : `\\sqrt[${root}]{n^{${pow}}}`;
+          return {
+            latex: `\\sum_{n=1}^{\\infty} \\frac{1}{${radStr}}`,
+            fields: [
+              { key: 'type', label: 'Series Type', placeholder: 'p-series, geometric, or neither' },
+              { key: 'behavior', label: 'Behavior', placeholder: 'Converges or Diverges' },
+              { key: 'sum', label: 'Geometric Sum (if applicable)', placeholder: 'Enter exact sum or DNE' }
+            ],
+            hints: [
+              `Rewrite $${radStr}$ as $n^{${pow}/${root}}$.`,
+              `Compare $p = \\frac{${pow}}{${root}}$ with $1$.`,
+              'Since $p < 1$, does the $p$-series converge or diverge?'
+            ],
+            solution: `Rewrite as $\\sum_{n=1}^{\\infty} \\frac{1}{n^{${pow}/${root}}}$. This is a <strong>$p$-series</strong> with $p = \\frac{${pow}}{${root}} < 1$, so it <strong>diverges</strong> (Sum: <code>DNE</code>).`,
+            expectedDisplay: 'p-series | Diverges | Sum: DNE',
+            check(ans) {
+              const tOk = matchSeriesType(ans.type, 'p-series');
+              const bOk = matchBehavior(ans.behavior, 'diverges');
+              const sOk = isDNEorBlank(ans.sum);
+              if (tOk && bOk && sOk) {
+                return { correct: true, feedback: `Correct! p = ${pow}/${root} < 1, so this p-series diverges.` };
+              }
+              return { correct: false, feedback: 'Convert the radical to a fractional exponent p and compare p to 1.' };
+            }
+          };
+        }
+      },
+
+      /* -------------------------------------------------------------------
+       * 4h. sum_{n=1}^inf 1 / pi^n
+       * ------------------------------------------------------------------- */
+      {
+        id: '4h',
+        sectionId: 'sec-4',
+        sectionTag: '9.3',
+        label: '4h',
+        initial() {
+          return {
+            latex: '\\sum_{n=1}^{\\infty} \\frac{1}{\\pi^n}',
+            fields: [
+              { key: 'type', label: 'Series Type', placeholder: 'p-series, geometric, or neither' },
+              { key: 'behavior', label: 'Behavior', placeholder: 'Converges or Diverges' },
+              { key: 'sum', label: 'Geometric Sum (if applicable)', placeholder: 'Enter exact sum or DNE' }
+            ],
+            hints: [
+              'Notice the variable $n$ is in the exponent, with constant base $\\frac{1}{\\pi}$.',
+              'Check whether $|r| = \\frac{1}{\\pi} < 1$.',
+              'Compute the sum starting at $n = 1$: $S = \\frac{a_1}{1 - r}$ where $a_1 = \\frac{1}{\\pi}$ and $r = \\frac{1}{\\pi}$.'
+            ],
+            solution:
+              'Rewrite as $\\sum_{n=1}^{\\infty} \\left(\\frac{1}{\\pi}\\right)^n$. This is a <strong>geometric</strong> series with $a_1 = \\frac{1}{\\pi}$ and $r = \\frac{1}{\\pi}$. Since $|r| < 1$, it <strong>converges</strong> to $$S = \\frac{1/\\pi}{1 - 1/\\pi} = \\frac{1}{\\pi - 1}.$$',
+            expectedDisplay: 'geometric | Converges | Sum: 1/(pi - 1)',
+            check(ans) {
+              const tOk = matchSeriesType(ans.type, 'geometric');
+              const bOk = matchBehavior(ans.behavior, 'converges');
+              const sOk = compareScalar(ans.sum, '1/(pi - 1)');
+              if (tOk && bOk && sOk) {
+                return { correct: true, feedback: 'Excellent! Unlike 1/n^π, 1/π^n is geometric and converges to 1/(π - 1).' };
+              }
+              return { correct: false, feedback: 'Notice n is in the exponent (geometric), and simplify (1/π) / (1 - 1/π).' };
+            }
+          };
+        },
+        generate() {
+          const c = randInt(2, 7);
+          return {
+            latex: `\\sum_{n=1}^{\\infty} \\frac{${c}}{\\pi^n}`,
+            fields: [
+              { key: 'type', label: 'Series Type', placeholder: 'p-series, geometric, or neither' },
+              { key: 'behavior', label: 'Behavior', placeholder: 'Converges or Diverges' },
+              { key: 'sum', label: 'Geometric Sum (if applicable)', placeholder: 'Enter exact sum or DNE' }
+            ],
+            hints: [
+              `Rewrite as $\\sum_{n=1}^{\\infty} ${c}\\left(\\frac{1}{\\pi}\\right)^n$.`,
+              `Identify $a_1 = \\frac{${c}}{\\pi}$ and $r = \\frac{1}{\\pi}$.`,
+              'Simplify $S = \\frac{a_1}{1 - r}$ by multiplying numerator and denominator by $\\pi$.'
+            ],
+            solution: `This is a <strong>geometric</strong> series with $a_1 = \\frac{${c}}{\\pi}$ and $r = \\frac{1}{\\pi}$ ($|r| < 1$, so it <strong>converges</strong>). Its sum is $$S = \\frac{${c}/\\pi}{1 - 1/\\pi} = \\frac{${c}}{\\pi - 1}.$$`,
+            expectedDisplay: `geometric | Converges | Sum: ${c}/(pi - 1)`,
+            check(ans) {
+              const tOk = matchSeriesType(ans.type, 'geometric');
+              const bOk = matchBehavior(ans.behavior, 'converges');
+              const sOk = compareScalar(ans.sum, `${c}/(pi - 1)`);
+              if (tOk && bOk && sOk) {
+                return { correct: true, feedback: `Correct! Convergent geometric series with exact sum ${c}/(π - 1).` };
+              }
+              return { correct: false, feedback: 'Verify the geometric sum S = a₁ / (1 - r) in terms of π.' };
+            }
+          };
+        }
+      },
+
+      /* -------------------------------------------------------------------
+       * 4i. sum_{n=1}^inf 1 / sqrt(n^3)
+       * ------------------------------------------------------------------- */
+      {
+        id: '4i',
+        sectionId: 'sec-4',
+        sectionTag: '9.3',
+        label: '4i',
+        initial() {
+          return {
+            latex: '\\sum_{n=1}^{\\infty} \\frac{1}{\\sqrt{n^3}}',
+            fields: [
+              { key: 'type', label: 'Series Type', placeholder: 'p-series, geometric, or neither' },
+              { key: 'behavior', label: 'Behavior', placeholder: 'Converges or Diverges' },
+              { key: 'sum', label: 'Geometric Sum (if applicable)', placeholder: 'Enter exact sum or DNE' }
+            ],
+            hints: [
+              'Convert the square root $\\sqrt{n^3}$ into a fractional exponent $n^p$.',
+              'Compare the exponent $p$ with $1$.',
+              'Enter <code>DNE</code> for the geometric sum.'
+            ],
+            solution:
+              'Rewrite $\\frac{1}{\\sqrt{n^3}} = \\frac{1}{n^{3/2}}$. This is a <strong>$p$-series</strong> with $p = \\frac{3}{2} > 1$, so it <strong>converges</strong> (Sum: <code>DNE</code>).',
+            expectedDisplay: 'p-series | Converges | Sum: DNE',
+            check(ans) {
+              const tOk = matchSeriesType(ans.type, 'p-series');
+              const bOk = matchBehavior(ans.behavior, 'converges');
+              const sOk = isDNEorBlank(ans.sum);
+              if (tOk && bOk && sOk) {
+                return { correct: true, feedback: 'Correct! p = 3/2 > 1, so this p-series converges.' };
+              }
+              return { correct: false, feedback: 'Rewrite √(n³) as a rational power p and compare p to 1.' };
+            }
+          };
+        },
+        generate() {
+          const root = randChoice([2, 3]);
+          const pow = root + randChoice([1, 2]);
+          const radStr = root === 2 ? `\\sqrt{n^{${pow}}}` : `\\sqrt[${root}]{n^{${pow}}}`;
+          return {
+            latex: `\\sum_{n=1}^{\\infty} \\frac{1}{${radStr}}`,
+            fields: [
+              { key: 'type', label: 'Series Type', placeholder: 'p-series, geometric, or neither' },
+              { key: 'behavior', label: 'Behavior', placeholder: 'Converges or Diverges' },
+              { key: 'sum', label: 'Geometric Sum (if applicable)', placeholder: 'Enter exact sum or DNE' }
+            ],
+            hints: [
+              `Write $${radStr}$ as $n^{${pow}/${root}}$.`,
+              `Notice $p = \\frac{${pow}}{${root}} > 1$.`,
+              'Enter <code>DNE</code> for the geometric sum.'
+            ],
+            solution: `This is a <strong>$p$-series</strong> with $p = \\frac{${pow}}{${root}} > 1$, so it <strong>converges</strong> (Sum: <code>DNE</code>).`,
+            expectedDisplay: 'p-series | Converges | Sum: DNE',
+            check(ans) {
+              const tOk = matchSeriesType(ans.type, 'p-series');
+              const bOk = matchBehavior(ans.behavior, 'converges');
+              const sOk = isDNEorBlank(ans.sum);
+              if (tOk && bOk && sOk) {
+                return { correct: true, feedback: `Correct! p = ${pow}/${root} > 1 gives a convergent p-series.` };
+              }
+              return { correct: false, feedback: 'Check the series type (p-series), behavior (converges), and sum (DNE).' };
+            }
+          };
+        }
+      },
+
+      /* -------------------------------------------------------------------
+       * 4j. sum_{n=1}^inf 2^n / 4^{n+1}
+       * ------------------------------------------------------------------- */
+      {
+        id: '4j',
+        sectionId: 'sec-4',
+        sectionTag: '9.3',
+        label: '4j',
+        initial() {
+          return {
+            latex: '\\sum_{n=1}^{\\infty} \\frac{2^n}{4^{n+1}}',
+            fields: [
+              { key: 'type', label: 'Series Type', placeholder: 'p-series, geometric, or neither' },
+              { key: 'behavior', label: 'Behavior', placeholder: 'Converges or Diverges' },
+              { key: 'sum', label: 'Geometric Sum (if applicable)', placeholder: 'Enter exact sum or DNE' }
+            ],
+            hints: [
+              'Split $4^{n+1} = 4 \\cdot 4^n$ and combine $\\frac{2^n}{4^n} = \\left(\\frac{2}{4}\\right)^n = \\left(\\frac{1}{2}\\right)^n$.',
+              'Find the first term $a_1$ at $n = 1$ and the common ratio $r$.',
+              'Apply $S = \\frac{a_1}{1 - r}$.'
+            ],
+            solution:
+              'Simplify the $n$-th term: $$\\frac{2^n}{4 \\cdot 4^n} = \\frac{1}{4}\\left(\\frac{1}{2}\\right)^n.$$ This is a <strong>geometric</strong> series with $r = \\frac{1}{2}$ ($|r| < 1$, so it <strong>converges</strong>) and $a_1 = \\frac{1}{8}$. Thus, $$S = \\frac{1/8}{1 - 1/2} = \\frac{1}{4}.$$',
+            expectedDisplay: 'geometric | Converges | Sum: 1/4',
+            check(ans) {
+              const tOk = matchSeriesType(ans.type, 'geometric');
+              const bOk = matchBehavior(ans.behavior, 'converges');
+              const sOk = compareScalar(ans.sum, 0.25);
+              if (tOk && bOk && sOk) {
+                return { correct: true, feedback: 'Correct! Simplifying gives a₁ = 1/8 and r = 1/2, summing to 1/4.' };
+              }
+              return { correct: false, feedback: 'Rewrite 4^(n+1) as 4 · 4^n, find a₁ at n = 1, and compute S = a₁ / (1 - r).' };
+            }
+          };
+        },
+        generate() {
+          const a = randInt(2, 4);
+          const b = a * randInt(2, 3);
+          const sumFrac = formatFrac(a, b * (b - a));
+          const sumLatex = formatFracLatex(a, b * (b - a));
+          return {
+            latex: `\\sum_{n=1}^{\\infty} \\frac{${a}^n}{${b}^{n+1}}`,
+            fields: [
+              { key: 'type', label: 'Series Type', placeholder: 'p-series, geometric, or neither' },
+              { key: 'behavior', label: 'Behavior', placeholder: 'Converges or Diverges' },
+              { key: 'sum', label: 'Geometric Sum (if applicable)', placeholder: 'Enter exact sum or DNE' }
+            ],
+            hints: [
+              `Rewrite $${b}^{n+1} = ${b} \\cdot ${b}^n$ so the term becomes $\\frac{1}{${b}}\\left(\\frac{${a}}{${b}}\\right)^n$.`,
+              `Plug in $n = 1$ to get $a_1$, and identify $r = \\frac{${a}}{${b}}$.`,
+              'Compute $S = \\frac{a_1}{1 - r}$.'
+            ],
+            solution: `Rewrite as $\\sum_{n=1}^{\\infty} \\frac{1}{${b}}\\left(\\frac{${a}}{${b}}\\right)^n$. This is a <strong>geometric</strong> series with $a_1 = \\frac{${a}}{${b}^2}$ and $r = \\frac{${a}}{${b}}$ ($|r| < 1$, so it <strong>converges</strong>). Its sum is $$S = \\frac{a_1}{1 - r} = ${sumLatex}.$$`,
+            expectedDisplay: `geometric | Converges | Sum: ${sumFrac}`,
+            check(ans) {
+              const tOk = matchSeriesType(ans.type, 'geometric');
+              const bOk = matchBehavior(ans.behavior, 'converges');
+              const sOk = compareScalar(ans.sum, sumFrac);
+              if (tOk && bOk && sOk) {
+                return { correct: true, feedback: `Correct! Convergent geometric series with sum ${sumFrac}.` };
+              }
+              return { correct: false, feedback: 'Check S = a₁ / (1 - r) with n = 1 as the first term.' };
+            }
+          };
+        }
+      },
+
+      /* -------------------------------------------------------------------
+       * 4k. sum_{n=1}^inf n^{k-1} / (n^k + C)
+       * ------------------------------------------------------------------- */
+      {
+        id: '4k',
+        sectionId: 'sec-4',
+        sectionTag: '9.3',
+        label: '4k',
+        initial() {
+          return {
+            latex: '\\sum_{n=1}^{\\infty} \\frac{n^{k-1}}{n^k + C} \\quad (k \\in \\mathbb{Z}^+,\\; C \\in \\mathbb{R})',
+            fields: [
+              { key: 'type', label: 'Series Type', placeholder: 'p-series, geometric, or neither' },
+              { key: 'behavior', label: 'Behavior', placeholder: 'Converges or Diverges' },
+              { key: 'sum', label: 'Geometric Sum (if applicable)', placeholder: 'Enter exact sum or DNE' }
+            ],
+            hints: [
+              'For general $C \\in \\mathbb{R}$, the $+C$ in the denominator prevents it from being a pure $p$-series or geometric series.',
+              'Use the Integral Test (assuming the series is decreasing for sufficiently large $n$) with $u = x^k + C$, so $du = k x^{k-1}\\,dx$.',
+              'Evaluate $\\frac{1}{k} \\lim_{b \\to \\infty} \\ln|b^k + C|$.'
+            ],
+            solution:
+              'This is <strong>neither</strong>. Applying the Integral Test on $[M, \\infty)$ (for $M^k + C > 0$) with $u = x^k + C$ and $du = kx^{k-1}\\,dx$: $$\\int_M^{\\infty} \\frac{x^{k-1}}{x^k + C}\\,dx = \\frac{1}{k} \\lim_{b \\to \\infty} \\Big[\\ln(x^k + C)\\Big]_M^b = \\infty.$$ Since $k \\ge 1$, the integral diverges, so the series <strong>diverges</strong> (Sum: <code>DNE</code>).',
+            expectedDisplay: 'neither | Diverges | Sum: DNE',
+            check(ans) {
+              const tOk = matchSeriesType(ans.type, 'neither');
+              const bOk = matchBehavior(ans.behavior, 'diverges');
+              const sOk = isDNEorBlank(ans.sum);
+              if (tOk && bOk && sOk) {
+                return { correct: true, feedback: 'Awesome work! u = x^k + C yields (1/k) ln(x^k + C) → ∞, proving divergence.' };
+              }
+              return { correct: false, feedback: 'Classify as neither and apply the Integral Test with substitution u = x^k + C.' };
+            }
+          };
+        },
+        generate() {
+          const mult = randInt(2, 5);
+          return {
+            latex: `\\sum_{n=1}^{\\infty} \\frac{${mult}n^{k-1}}{n^k + C} \\quad (k \\in \\mathbb{Z}^+,\\; C \\in \\mathbb{R})`,
+            fields: [
+              { key: 'type', label: 'Series Type', placeholder: 'p-series, geometric, or neither' },
+              { key: 'behavior', label: 'Behavior', placeholder: 'Converges or Diverges' },
+              { key: 'sum', label: 'Geometric Sum (if applicable)', placeholder: 'Enter exact sum or DNE' }
+            ],
+            hints: [
+              'Because of the $+C$ term, classify as <strong>neither</strong> and use the Integral Test.',
+              'Substitute $u = x^k + C$, giving $x^{k-1}\\,dx = \\frac{1}{k}\\,du$.',
+              'Determine whether $\\frac{${mult}}{k} \\ln(b^k + C)$ converges or diverges as $b \\to \\infty$.'
+            ],
+            solution: `This is <strong>neither</strong>. By the Integral Test with $u = x^k + C$, the antiderivative is $\\frac{${mult}}{k}\\ln|x^k + C|$, which approaches $\\infty$ as $x \\to \\infty$ for any positive integer $k$. Hence the series <strong>diverges</strong> (Sum: <code>DNE</code>).`,
+            expectedDisplay: 'neither | Diverges | Sum: DNE',
+            check(ans) {
+              const tOk = matchSeriesType(ans.type, 'neither');
+              const bOk = matchBehavior(ans.behavior, 'diverges');
+              const sOk = isDNEorBlank(ans.sum);
+              if (tOk && bOk && sOk) {
+                return { correct: true, feedback: 'Correct! The Integral Test shows logarithmic divergence to ∞.' };
+              }
+              return { correct: false, feedback: 'Classify as neither and use the Integral Test with u = x^k + C.' };
+            }
+          };
+        }
+      },
+
+      /* -------------------------------------------------------------------
+       * 5a. Limit Comparison: sum_{n=1}^inf 1 / (2n + 1)
+       * ------------------------------------------------------------------- */
+      {
+        id: '5a',
+        sectionId: 'sec-5',
+        sectionTag: '9.4',
+        label: '5a',
+        initial() {
+          return {
+            latex: '\\sum_{n=1}^{\\infty} \\frac{1}{2n + 1}',
+            fields: [
+              { key: 'bn', label: 'Benchmark Term b_n', placeholder: 'Enter simplified term in n' },
+              { key: 'behavior', label: 'Behavior', placeholder: 'Converges or Diverges' }
+            ],
+            hints: [
+              'Keep only the highest-power term of $n$ in the numerator and denominator to pick a simple $p$-series $b_n$.',
+              'Compute $L = \\lim_{n \\to \\infty} \\frac{a_n}{b_n}$ and verify that $0 < L < \\infty$.',
+              'Use the known convergence or divergence of your benchmark $p$-series $\\sum b_n$.'
+            ],
+            solution:
+              'Compare with the harmonic $p$-series $b_n = \\frac{1}{n}$ ($p = 1$, which diverges). Then $$L = \\lim_{n \\to \\infty} \\frac{1/(2n+1)}{1/n} = \\lim_{n \\to \\infty} \\frac{n}{2n+1} = \\frac{1}{2}.$$ Since $0 < L < \\infty$ and $\\sum \\frac{1}{n}$ diverges, the given series <strong>diverges</strong>.',
+            expectedDisplay: 'b_n = 1/n | Diverges',
+            check(ans) {
+              const bnOk = isPositiveConstantMultipleOf(ans.bn, '1/n');
+              const bOk = matchBehavior(ans.behavior, 'diverges');
+              if (bnOk && bOk) {
+                return { correct: true, feedback: 'Correct! Limit comparison with the harmonic series 1/n yields a finite positive limit, so it diverges.' };
+              }
+              return { correct: false, feedback: 'Choose a p-series benchmark b_n of degree 1 in the denominator and check if it converges or diverges.' };
+            }
+          };
+        },
+        generate() {
+          const a = randInt(2, 7);
+          const c = randInt(1, 9);
+          const sign = randChoice(['+', '-']);
+          return {
+            latex: `\\sum_{n=1}^{\\infty} \\frac{1}{${a}n ${sign} ${c}}`,
+            fields: [
+              { key: 'bn', label: 'Benchmark Term b_n', placeholder: 'Enter simplified term in n' },
+              { key: 'behavior', label: 'Behavior', placeholder: 'Converges or Diverges' }
+            ],
+            hints: [
+              'Drop the constant term in the denominator to form a $p$-series benchmark $b_n$.',
+              `Check $L = \\lim_{n \\to \\infty} \\frac{a_n}{b_n}$ so $0 < L < \\infty$.`,
+              'Does the $p$-series with $p = 1$ converge or diverge?'
+            ],
+            solution: `Using Limit Comparison with $b_n = \\frac{1}{n}$, $$L = \\lim_{n \\to \\infty} \\frac{n}{${a}n ${sign} ${c}} = \\frac{1}{${a}} \\in (0, \\infty).$$ Since $\\sum \\frac{1}{n}$ diverges ($p = 1$), the given series <strong>diverges</strong>.`,
+            expectedDisplay: 'b_n = 1/n | Diverges',
+            check(ans) {
+              const bnOk = isPositiveConstantMultipleOf(ans.bn, '1/n');
+              const bOk = matchBehavior(ans.behavior, 'diverges');
+              if (bnOk && bOk) {
+                return { correct: true, feedback: 'Correct! Limit comparison with 1/n proves divergence.' };
+              }
+              return { correct: false, feedback: 'Use a benchmark b_n proportional to 1/n and recall the harmonic series.' };
+            }
+          };
+        }
+      },
+
+      /* -------------------------------------------------------------------
+       * 5b. Limit Comparison: sum_{n=1}^inf n / (2n^2 + 1)
+       * ------------------------------------------------------------------- */
+      {
+        id: '5b',
+        sectionId: 'sec-5',
+        sectionTag: '9.4',
+        label: '5b',
+        initial() {
+          return {
+            latex: '\\sum_{n=1}^{\\infty} \\frac{n}{2n^2 + 1}',
+            fields: [
+              { key: 'bn', label: 'Benchmark Term b_n', placeholder: 'Enter simplified term in n' },
+              { key: 'behavior', label: 'Behavior', placeholder: 'Converges or Diverges' }
+            ],
+            hints: [
+              'Take the ratio of the highest-power terms: $\\frac{n}{n^2}$ simplifies to what power of $n$?',
+              'Compute $L = \\lim_{n \\to \\infty} \\frac{a_n}{b_n}$ to confirm $0 < L < \\infty$.',
+              'Use the $p$-series test on your simplified benchmark $\\sum b_n$.'
+            ],
+            solution:
+              'Ignoring lower-order terms gives $\\frac{n}{n^2} = \\frac{1}{n}$, so take $b_n = \\frac{1}{n}$. Then $$L = \\lim_{n \\to \\infty} \\frac{n/(2n^2+1)}{1/n} = \\lim_{n \\to \\infty} \\frac{n^2}{2n^2 + 1} = \\frac{1}{2} \\in (0, \\infty).$$ Because $\\sum \\frac{1}{n}$ diverges, the series <strong>diverges</strong>.',
+            expectedDisplay: 'b_n = 1/n | Diverges',
+            check(ans) {
+              const bnOk = isPositiveConstantMultipleOf(ans.bn, '1/n');
+              const bOk = matchBehavior(ans.behavior, 'diverges');
+              if (bnOk && bOk) {
+                return { correct: true, feedback: 'Correct! n / (2n² + 1) behaves like 1/n, which diverges.' };
+              }
+              return { correct: false, feedback: 'Simplify n / n² to find the benchmark p-series b_n.' };
+            }
+          };
+        },
+        generate() {
+          const p = randInt(2, 3);
+          const a = randInt(2, 6);
+          const c = randInt(1, 8);
+          const numStr = p === 2 ? 'n' : `n^{${p - 1}}`;
+          return {
+            latex: `\\sum_{n=1}^{\\infty} \\frac{${numStr}}{${a}n^{${p}} + ${c}}`,
+            fields: [
+              { key: 'bn', label: 'Benchmark Term b_n', placeholder: 'Enter simplified term in n' },
+              { key: 'behavior', label: 'Behavior', placeholder: 'Converges or Diverges' }
+            ],
+            hints: [
+              `Compare the highest powers: $\\frac{${numStr}}{n^{${p}}}$ simplifies to a $p$-series.`,
+              `Compute $L = \\lim_{n \\to \\infty} \\frac{a_n}{b_n}$ and check $0 < L < \\infty$.`,
+              'Determine whether that $p$-series converges or diverges.'
+            ],
+            solution: `Leading powers simplify to $b_n = \\frac{1}{n}$. Since $$L = \\lim_{n \\to \\infty} \\frac{n^{${p}}}{${a}n^{${p}} + ${c}} = \\frac{1}{${a}} \\in (0, \\infty)$$ and $\\sum \\frac{1}{n}$ diverges, the series <strong>diverges</strong>.`,
+            expectedDisplay: 'b_n = 1/n | Diverges',
+            check(ans) {
+              const bnOk = isPositiveConstantMultipleOf(ans.bn, '1/n');
+              const bOk = matchBehavior(ans.behavior, 'diverges');
+              if (bnOk && bOk) {
+                return { correct: true, feedback: 'Correct! Limit comparison with 1/n shows the series diverges.' };
+              }
+              return { correct: false, feedback: 'Simplify the ratio of leading powers to pick b_n.' };
+            }
+          };
+        }
+      },
+
+      /* -------------------------------------------------------------------
+       * 5c. Limit Comparison: sum_{n=1}^inf n / (2n^3 + 1)
+       * ------------------------------------------------------------------- */
+      {
+        id: '5c',
+        sectionId: 'sec-5',
+        sectionTag: '9.4',
+        label: '5c',
+        initial() {
+          return {
+            latex: '\\sum_{n=1}^{\\infty} \\frac{n}{2n^3 + 1}',
+            fields: [
+              { key: 'bn', label: 'Benchmark Term b_n', placeholder: 'Enter simplified term in n' },
+              { key: 'behavior', label: 'Behavior', placeholder: 'Converges or Diverges' }
+            ],
+            hints: [
+              'Take the ratio of highest powers: $\\frac{n}{n^3}$ simplifies to what $p$-series term?',
+              'Compute $L = \\lim_{n \\to \\infty} \\frac{a_n}{b_n}$ to verify $0 < L < \\infty$.',
+              'Compare the exponent $p$ of your benchmark $p$-series to $1$.'
+            ],
+            solution:
+              'Leading terms give $\\frac{n}{n^3} = \\frac{1}{n^2}$, so choose $b_n = \\frac{1}{n^2}$. Then $$L = \\lim_{n \\to \\infty} \\frac{n/(2n^3+1)}{1/n^2} = \\lim_{n \\to \\infty} \\frac{n^3}{2n^3 + 1} = \\frac{1}{2} \\in (0, \\infty).$$ Since $\\sum \\frac{1}{n^2}$ is a convergent $p$-series ($p = 2 > 1$), the given series <strong>converges</strong>.',
+            expectedDisplay: 'b_n = 1/n^2 | Converges',
+            check(ans) {
+              const bnOk = isPositiveConstantMultipleOf(ans.bn, '1/n^2');
+              const bOk = matchBehavior(ans.behavior, 'converges');
+              if (bnOk && bOk) {
+                return { correct: true, feedback: 'Correct! Limit comparison with 1/n² (p = 2 > 1) proves convergence.' };
+              }
+              return { correct: false, feedback: 'Simplify n / n³ to get the benchmark p-series term b_n.' };
+            }
+          };
+        },
+        generate() {
+          const p = randInt(2, 4);
+          const q = p + 1;
+          const a = randInt(2, 6);
+          const c = randInt(1, 9);
+          return {
+            latex: `\\sum_{n=1}^{\\infty} \\frac{n}{${a}n^{${q}} + ${c}}`,
+            fields: [
+              { key: 'bn', label: 'Benchmark Term b_n', placeholder: 'Enter simplified term in n' },
+              { key: 'behavior', label: 'Behavior', placeholder: 'Converges or Diverges' }
+            ],
+            hints: [
+              `Simplify the leading powers $\\frac{n}{n^{${q}}}$ to identify $b_n = \\frac{1}{n^{${p}}}$.`,
+              `Check $L = \\lim_{n \\to \\infty} \\frac{a_n}{b_n} = \\frac{1}{${a}} \\in (0, \\infty)$.`,
+              `Since $p = ${p} > 1$, does $\\sum b_n$ converge or diverge?`
+            ],
+            solution: `Compare with $b_n = \\frac{1}{n^{${p}}}$. Since $$L = \\lim_{n \\to \\infty} \\frac{n^{${q}}}{${a}n^{${q}} + ${c}} = \\frac{1}{${a}} \\in (0, \\infty)$$ and $\\sum \\frac{1}{n^{${p}}}$ converges ($p = ${p} > 1$), the series <strong>converges</strong>.`,
+            expectedDisplay: `b_n = 1/n^${p} | Converges`,
+            check(ans) {
+              const bnOk = isPositiveConstantMultipleOf(ans.bn, `1/n^${p}`);
+              const bOk = matchBehavior(ans.behavior, 'converges');
+              if (bnOk && bOk) {
+                return { correct: true, feedback: `Correct! Limit comparison with 1/n^${p} proves convergence.` };
+              }
+              return { correct: false, feedback: `Simplify n / n^${q} to identify the benchmark p-series.` };
+            }
+          };
+        }
+      },
+
+      /* -------------------------------------------------------------------
+       * 6a. Direct Comparison: sum_{n=1}^inf 1 / (3^n + n)
+       * ------------------------------------------------------------------- */
+      {
+        id: '6a',
+        sectionId: 'sec-6',
+        sectionTag: '9.4',
+        label: '6a',
+        initial() {
+          return {
+            latex: '\\sum_{n=1}^{\\infty} \\frac{1}{3^n + n}',
+            fields: [
+              { key: 'ineq', label: 'Inequality (a_n ? b_n)', placeholder: 'Enter <= or >=' },
+              { key: 'bn', label: 'Benchmark Term b_n', placeholder: 'Enter simplified term in n' },
+              { key: 'behavior', label: 'Behavior', placeholder: 'Converges or Diverges' }
+            ],
+            hints: [
+              'For $n \\ge 1$, adding $+n$ makes the denominator $3^n + n$ larger than $3^n$.',
+              'A larger positive denominator produces a smaller fraction: $0 < \\frac{1}{3^n + n} \\le \\frac{1}{3^n}$.',
+              'Determine whether the geometric benchmark $\\sum b_n$ converges or diverges.'
+            ],
+            solution:
+              'For all $n \\ge 1$, $3^n + n > 3^n > 0$, so $$0 < \\frac{1}{3^n + n} \\le \\frac{1}{3^n}.$$ Since $\\sum_{n=1}^{\\infty} \\frac{1}{3^n} = \\sum_{n=1}^{\\infty} \\left(\\frac{1}{3}\\right)^n$ is a convergent geometric series ($|r| = \\frac{1}{3} < 1$), the given series <strong>converges</strong> by Direct Comparison.',
+            expectedDisplay: 'a_n <= b_n | b_n = 1/3^n | Converges',
+            check(ans) {
+              const iOk = matchInequalitySymbol(ans.ineq, '<=');
+              const bnOk = compareExprInN(ans.bn, '1/3^n') || compareExprInN(ans.bn, '(1/3)^n');
+              const bOk = matchBehavior(ans.behavior, 'converges');
+              if (iOk && bnOk && bOk) {
+                return { correct: true, feedback: 'Correct! 0 < 1/(3^n + n) ≤ 1/3^n and ∑(1/3)^n converges, so the series converges.' };
+              }
+              return { correct: false, feedback: 'Check the inequality direction (larger denominator = smaller fraction) and the geometric benchmark.' };
+            }
+          };
+        },
+        generate() {
+          const base = randInt(2, 6);
+          const p = randInt(1, 2);
+          const addTerm = p === 1 ? 'n' : `n^{${p}}`;
+          return {
+            latex: `\\sum_{n=1}^{\\infty} \\frac{1}{${base}^n + ${addTerm}}`,
+            fields: [
+              { key: 'ineq', label: 'Inequality (a_n ? b_n)', placeholder: 'Enter <= or >=' },
+              { key: 'bn', label: 'Benchmark Term b_n', placeholder: 'Enter simplified term in n' },
+              { key: 'behavior', label: 'Behavior', placeholder: 'Converges or Diverges' }
+            ],
+            hints: [
+              `Compare the denominators $${base}^n + ${addTerm}$ and $${base}^n$ for $n \\ge 1$.`,
+              `Taking reciprocals reverses the inequality: $0 < a_n \\le \\frac{1}{${base}^n}$.`,
+              `Use the geometric series test on $\\sum \\left(\\frac{1}{${base}}\\right)^n$.`
+            ],
+            solution: `For $n \\ge 1$, $${base}^n + ${addTerm} > ${base}^n > 0$, giving $0 < \\frac{1}{${base}^n + ${addTerm}} \\le \\frac{1}{${base}^n}$. Because $\\sum_{n=1}^{\\infty} \\left(\\frac{1}{${base}}\\right)^n$ is a convergent geometric series ($|r| = \\frac{1}{${base}} < 1$), the given series <strong>converges</strong>.`,
+            expectedDisplay: `a_n <= b_n | b_n = 1/${base}^n | Converges`,
+            check(ans) {
+              const iOk = matchInequalitySymbol(ans.ineq, '<=');
+              const bnOk = compareExprInN(ans.bn, `1/${base}^n`) || compareExprInN(ans.bn, `(1/${base})^n`);
+              const bOk = matchBehavior(ans.behavior, 'converges');
+              if (iOk && bnOk && bOk) {
+                return { correct: true, feedback: `Correct! Bounded above by the convergent geometric series 1/${base}^n.` };
+              }
+              return { correct: false, feedback: 'Check the inequality direction (<=) and the geometric benchmark term.' };
+            }
+          };
+        }
+      },
+
+      /* -------------------------------------------------------------------
+       * 6b. Direct Comparison: sum_{n=1}^inf n / (n^2 - cos^2 n)
+       * ------------------------------------------------------------------- */
+      {
+        id: '6b',
+        sectionId: 'sec-6',
+        sectionTag: '9.4',
+        label: '6b',
+        initial() {
+          return {
+            latex: '\\sum_{n=1}^{\\infty} \\frac{n}{n^2 - \\cos^2 n}',
+            fields: [
+              { key: 'ineq', label: 'Inequality (a_n ? b_n)', placeholder: 'Enter <= or >=' },
+              { key: 'bn', label: 'Benchmark Term b_n', placeholder: 'Enter simplified term in n' },
+              { key: 'behavior', label: 'Behavior', placeholder: 'Converges or Diverges' }
+            ],
+            hints: [
+              'Recall that $0 \\le \\cos^2 n \\le 1$, so subtracting $\\cos^2 n$ makes the denominator $n^2 - \\cos^2 n \\le n^2$.',
+              'A smaller positive denominator produces a larger fraction: $\\frac{n}{n^2 - \\cos^2 n} \\ge \\frac{n}{n^2} = \\frac{1}{n}$.',
+              'Since your terms are greater than or equal to a divergent $p$-series, conclude divergence.'
+            ],
+            solution:
+              'Since $0 \\le \\cos^2 n \\le 1$, for all $n \\ge 1$ we have $0 < n^2 - \\cos^2 n \\le n^2$, so $$\\frac{n}{n^2 - \\cos^2 n} \\ge \\frac{n}{n^2} = \\frac{1}{n} > 0.$$ Because the harmonic series $\\sum_{n=1}^{\\infty} \\frac{1}{n}$ diverges, the given series <strong>diverges</strong> by Direct Comparison.',
+            expectedDisplay: 'a_n >= b_n | b_n = 1/n | Diverges',
+            check(ans) {
+              const iOk = matchInequalitySymbol(ans.ineq, '>=');
+              const bnOk = compareExprInN(ans.bn, '1/n');
+              const bOk = matchBehavior(ans.behavior, 'diverges');
+              if (iOk && bnOk && bOk) {
+                return { correct: true, feedback: 'Correct! Smaller denominator means a_n ≥ 1/n, and since ∑(1/n) diverges, this series diverges.' };
+              }
+              return { correct: false, feedback: 'Subtracting cos² n shrinks the positive denominator, making a_n ≥ 1/n.' };
+            }
+          };
+        },
+        generate() {
+          const trig = randChoice(['\\cos^2 n', '\\sin^2 n']);
+          return {
+            latex: `\\sum_{n=1}^{\\infty} \\frac{n}{n^2 - ${trig}}`,
+            fields: [
+              { key: 'ineq', label: 'Inequality (a_n ? b_n)', placeholder: 'Enter <= or >=' },
+              { key: 'bn', label: 'Benchmark Term b_n', placeholder: 'Enter simplified term in n' },
+              { key: 'behavior', label: 'Behavior', placeholder: 'Converges or Diverges' }
+            ],
+            hints: [
+              `Since $0 \\le ${trig} \\le 1$, we have $0 < n^2 - ${trig} \\le n^2$ for $n \\ge 1$.`,
+              `Taking reciprocals gives $\\frac{n}{n^2 - ${trig}} \\ge \\frac{n}{n^2} = \\frac{1}{n}$.`,
+              'Compare with the harmonic series $\\sum \\frac{1}{n}$.'
+            ],
+            solution: `For $n \\ge 1$, $0 < n^2 - ${trig} \\le n^2$, so $\\frac{n}{n^2 - ${trig}} \\ge \\frac{n}{n^2} = \\frac{1}{n}$. Since $\\sum \\frac{1}{n}$ diverges, the given series <strong>diverges</strong>.`,
+            expectedDisplay: 'a_n >= b_n | b_n = 1/n | Diverges',
+            check(ans) {
+              const iOk = matchInequalitySymbol(ans.ineq, '>=');
+              const bnOk = compareExprInN(ans.bn, '1/n');
+              const bOk = matchBehavior(ans.behavior, 'diverges');
+              if (iOk && bnOk && bOk) {
+                return { correct: true, feedback: 'Correct! Bounded below by the divergent harmonic series 1/n.' };
+              }
+              return { correct: false, feedback: 'Verify the inequality direction (>=) and benchmark 1/n.' };
+            }
+          };
+        }
+      },
+
+      /* -------------------------------------------------------------------
+       * 6c (z on sheet). Direct Comparison: sum_{n=1}^inf e^{-n} / (n + cos^2 n)
+       * ------------------------------------------------------------------- */
+      {
+        id: '6c',
+        sectionId: 'sec-6',
+        sectionTag: '9.4',
+        label: '6c',
+        initial() {
+          return {
+            latex: '\\sum_{n=1}^{\\infty} \\frac{e^{-n}}{n + \\cos^2 n}',
+            fields: [
+              { key: 'ineq', label: 'Inequality (a_n ? b_n)', placeholder: 'Enter <= or >=' },
+              { key: 'bn', label: 'Benchmark Term b_n', placeholder: 'Enter simplified term in n' },
+              { key: 'behavior', label: 'Behavior', placeholder: 'Converges or Diverges' }
+            ],
+            hints: [
+              'For $n \\ge 1$ and $\\cos^2 n \\ge 0$, the denominator satisfies $n + \\cos^2 n \\ge 1$.',
+              'Bound the fraction above by replacing the denominator with $1$: $0 < \\frac{e^{-n}}{n + \\cos^2 n} \\le e^{-n} = \\left(\\frac{1}{e}\\right)^n$.',
+              'Use the geometric series test on $\\sum \\left(\\frac{1}{e}\\right)^n$ (recall $e \\approx 2.718 > 1$).'
+            ],
+            solution:
+              'For all $n \\ge 1$, $n + \\cos^2 n \\ge 1$, so $$0 < \\frac{e^{-n}}{n + \\cos^2 n} \\le e^{-n} = \\left(\\frac{1}{e}\\right)^n.$$ Since $\\sum_{n=1}^{\\infty} \\left(\\frac{1}{e}\\right)^n$ is a convergent geometric series ($|r| = \\frac{1}{e} < 1$), the given series <strong>converges</strong> by Direct Comparison.',
+            expectedDisplay: 'a_n <= b_n | b_n = e^(-n) | Converges',
+            check(ans) {
+              const iOk = matchInequalitySymbol(ans.ineq, '<=');
+              const bnOk =
+                compareExprInN(ans.bn, 'e^(-n)') ||
+                compareExprInN(ans.bn, '1/e^n') ||
+                compareExprInN(ans.bn, 'e^(-n)/n');
+              const bOk = matchBehavior(ans.behavior, 'converges');
+              if (iOk && bnOk && bOk) {
+                return { correct: true, feedback: 'Correct! Bounded above by the convergent geometric series e^(-n), so it converges.' };
+              }
+              return { correct: false, feedback: 'Since n + cos² n ≥ 1 for n ≥ 1, bound a_n above by e^(-n) (or e^(-n)/n).' };
+            }
+          };
+        },
+        generate() {
+          const trig = randChoice(['\\cos^2 n', '\\sin^2 n']);
+          const k = randInt(1, 4);
+          const coeffStr = k === 1 ? '' : `${k}`;
+          return {
+            latex: `\\sum_{n=1}^{\\infty} \\frac{${coeffStr}e^{-n}}{n + ${trig}}`,
+            fields: [
+              { key: 'ineq', label: 'Inequality (a_n ? b_n)', placeholder: 'Enter <= or >=' },
+              { key: 'bn', label: 'Benchmark Term b_n', placeholder: 'Enter simplified term in n' },
+              { key: 'behavior', label: 'Behavior', placeholder: 'Converges or Diverges' }
+            ],
+            hints: [
+              `For $n \\ge 1$, $n + ${trig} \\ge 1$, so $0 < a_n \\le ${coeffStr}e^{-n}$.`,
+              `Notice $\\sum ${coeffStr}\\left(\\frac{1}{e}\\right)^n$ is a geometric series with $|r| = \\frac{1}{e} < 1$.`,
+              'Apply the Direct Comparison Test.'
+            ],
+            solution: `Since $n + ${trig} \\ge 1$ for $n \\ge 1$, $0 < \\frac{${coeffStr}e^{-n}}{n + ${trig}} \\le ${coeffStr}e^{-n}$. Because $\\sum ${coeffStr}(1/e)^n$ is a convergent geometric series, the series <strong>converges</strong>.`,
+            expectedDisplay: `a_n <= b_n | b_n = ${coeffStr}e^(-n) | Converges`,
+            check(ans) {
+              const iOk = matchInequalitySymbol(ans.ineq, '<=');
+              const bnOk =
+                compareExprInN(ans.bn, `${k}*e^(-n)`) ||
+                compareExprInN(ans.bn, `${k}/e^n`) ||
+                compareExprInN(ans.bn, `${k}*e^(-n)/n`);
+              const bOk = matchBehavior(ans.behavior, 'converges');
+              if (iOk && bnOk && bOk) {
+                return { correct: true, feedback: 'Correct! Direct comparison with the convergent geometric benchmark proves convergence.' };
+              }
+              return { correct: false, feedback: 'Bound a_n above using n + trig ≥ 1 and compare to a convergent geometric series.' };
+            }
+          };
+        }
+      },
+
+      /* -------------------------------------------------------------------
+       * 7a. Telescoping: sum_{n=1}^inf 1 / (n^2 + 3n + 2)
+       * ------------------------------------------------------------------- */
+      {
+        id: '7a',
+        sectionId: 'sec-7',
+        sectionTag: '9.2',
+        label: '7a',
+        initial() {
+          return {
+            latex: '\\sum_{n=1}^{\\infty} \\frac{1}{n^2 + 3n + 2}',
+            fields: [
+              { key: 'tele', label: 'Telescoping Form a_n', placeholder: 'Write as difference of two terms in n' },
+              { key: 'behavior', label: 'Behavior', placeholder: 'Converges or Diverges' },
+              { key: 'sum', label: 'Exact Sum (if convergent)', placeholder: 'Enter exact sum or DNE' }
+            ],
+            hints: [
+              'Factor the quadratic denominator: $n^2 + 3n + 2 = (n + 1)(n + 2)$.',
+              'Use partial fraction decomposition $\\frac{1}{(n+1)(n+2)} = \\frac{A}{n+1} + \\frac{B}{n+2}$ to write $a_n$ as a difference.',
+              'Write out the $N$-th partial sum $S_N$, cancel internal terms, and evaluate $\\lim_{N \\to \\infty} S_N$.'
+            ],
+            solution:
+              'Factor and decompose into partial fractions: $$\\frac{1}{(n+1)(n+2)} = \\frac{1}{n+1} - \\frac{1}{n+2}.$$ The $N$-th partial sum telescopes: $$S_N = \\left(\\frac{1}{2} - \\frac{1}{3}\\right) + \\left(\\frac{1}{3} - \\frac{1}{4}\\right) + \\cdots + \\left(\\frac{1}{N+1} - \\frac{1}{N+2}\\right) = \\frac{1}{2} - \\frac{1}{N+2}.$$ Taking $N \\to \\infty$ gives $S = \\lim_{N \\to \\infty} S_N = \\frac{1}{2}$, so the series <strong>converges</strong> to $\\frac{1}{2}$.',
+            expectedDisplay: '1/(n+1) - 1/(n+2) | Converges | Sum: 1/2',
+            check(ans) {
+              const equivOk = compareExprInN(ans.tele, '1/(n+1) - 1/(n+2)');
+              const diffFormOk = hasTopLevelSubtraction(ans.tele);
+              const tOk = equivOk && diffFormOk;
+              const bOk = matchBehavior(ans.behavior, 'converges');
+              const sOk = compareScalar(ans.sum, 0.5);
+              if (tOk && bOk && sOk) {
+                return { correct: true, feedback: 'Spot on! Partial fractions give 1/(n+1) - 1/(n+2), telescoping to a sum of 1/2.' };
+              }
+              return { correct: false, feedback: 'Factor the denominator, decompose into partial fractions f(n) - f(n+1), and find lim S_N.' };
+            }
+          };
+        },
+        generate() {
+          const k = randInt(2, 6);
+          const b = 2 * k + 1;
+          const c = k * (k + 1);
+          const sumFrac = formatFrac(1, k + 1);
+          const sumLatex = formatFracLatex(1, k + 1);
+          const teleStr = `1/(n+${k}) - 1/(n+${k + 1})`;
+          return {
+            latex: `\\sum_{n=1}^{\\infty} \\frac{1}{n^2 + ${b}n + ${c}}`,
+            fields: [
+              { key: 'tele', label: 'Telescoping Form a_n', placeholder: 'Write as difference of two terms in n' },
+              { key: 'behavior', label: 'Behavior', placeholder: 'Converges or Diverges' },
+              { key: 'sum', label: 'Exact Sum (if convergent)', placeholder: 'Enter exact sum or DNE' }
+            ],
+            hints: [
+              `Factor the denominator into $(n + ${k})(n + ${k + 1})$.`,
+              'Decompose into partial fractions of the form $\\frac{1}{n + ' + k + '} - \\frac{1}{n + ' + (k + 1) + '}$.',
+              'Collapse the $N$-th partial sum $S_N$ and take $N \\to \\infty$.'
+            ],
+            solution: `Factoring gives $\\frac{1}{(n+${k})(n+${k + 1})} = \\frac{1}{n+${k}} - \\frac{1}{n+${k + 1}}$. The $N$-th partial sum collapses to $$S_N = \\frac{1}{${k + 1}} - \\frac{1}{N + ${k + 1}},$$ so as $N \\to \\infty$, the series <strong>converges</strong> to $${sumLatex}$.`,
+            expectedDisplay: `${teleStr} | Converges | Sum: ${sumFrac}`,
+            check(ans) {
+              const equivOk = compareExprInN(ans.tele, teleStr);
+              const diffFormOk = hasTopLevelSubtraction(ans.tele);
+              const tOk = equivOk && diffFormOk;
+              const bOk = matchBehavior(ans.behavior, 'converges');
+              const sOk = compareScalar(ans.sum, sumFrac);
+              if (tOk && bOk && sOk) {
+                return { correct: true, feedback: `Correct! Telescoping form collapses to ${sumFrac}.` };
+              }
+              return { correct: false, feedback: 'Write a_n as a difference of partial fractions and compute lim S_N.' };
+            }
+          };
+        }
+      },
+
+      /* -------------------------------------------------------------------
+       * 7b. Telescoping: sum_{n=1}^inf ln(n / (n + 1))
+       * ------------------------------------------------------------------- */
+      {
+        id: '7b',
+        sectionId: 'sec-7',
+        sectionTag: '9.2',
+        label: '7b',
+        initial() {
+          return {
+            latex: '\\sum_{n=1}^{\\infty} \\ln\\left(\\frac{n}{n+1}\\right)',
+            fields: [
+              { key: 'tele', label: 'Telescoping Form a_n', placeholder: 'Write as difference of two terms in n' },
+              { key: 'behavior', label: 'Behavior', placeholder: 'Converges or Diverges' },
+              { key: 'sum', label: 'Exact Sum (if convergent)', placeholder: 'Enter exact sum or DNE' }
+            ],
+            hints: [
+              'Apply the quotient rule for logarithms: $\\ln\\left(\\frac{A}{B}\\right) = \\ln(A) - \\ln(B)$.',
+              'Write out the $N$-th partial sum $S_N = (\\ln 1 - \\ln 2) + (\\ln 2 - \\ln 3) + \\cdots + (\\ln N - \\ln(N+1))$ and cancel middle terms.',
+              'Evaluate $\\lim_{N \\to \\infty} S_N$ to see if the partial sums approach a finite number.'
+            ],
+            solution:
+              'Using logarithm properties, $$a_n = \\ln\\left(\\frac{n}{n+1}\\right) = \\ln(n) - \\ln(n+1).$$ The $N$-th partial sum telescopes: $$S_N = (\\ln 1 - \\ln 2) + (\\ln 2 - \\ln 3) + \\cdots + (\\ln N - \\ln(N+1)) = \\ln(1) - \\ln(N+1) = -\\ln(N+1).$$ Since $\\lim_{N \\to \\infty} (-\\ln(N+1)) = -\\infty$, the series <strong>diverges</strong> (Sum: <code>DNE</code>).',
+            expectedDisplay: 'ln(n) - ln(n+1) | Diverges | Sum: DNE',
+            check(ans) {
+              const equivOk = compareExprInN(ans.tele, 'ln(n) - ln(n+1)');
+              const diffFormOk = hasTopLevelSubtraction(ans.tele);
+              const tOk = equivOk && diffFormOk;
+              const bOk = matchBehavior(ans.behavior, 'diverges');
+              const sOk = isDNEorBlank(ans.sum);
+              if (tOk && bOk && sOk) {
+                return { correct: true, feedback: 'Correct! S_N = -ln(N+1) → -∞ as N → ∞, so the telescoping series diverges.' };
+              }
+              return { correct: false, feedback: 'Use ln(A/B) = ln(A) - ln(B), simplify S_N, and take the limit as N → ∞.' };
+            }
+          };
+        },
+        generate() {
+          const flipped = randChoice([false, true]);
+          const latex = flipped
+            ? '\\sum_{n=1}^{\\infty} \\ln\\left(\\frac{n+1}{n}\\right)'
+            : '\\sum_{n=1}^{\\infty} \\ln\\left(\\frac{n+2}{n+1}\\right)';
+          const teleStr = flipped ? 'ln(n+1) - ln(n)' : 'ln(n+2) - ln(n+1)';
+          const snFormula = flipped ? '\\ln(N+1) - \\ln(1)' : '\\ln(N+2) - \\ln(2)';
+          return {
+            latex,
+            fields: [
+              { key: 'tele', label: 'Telescoping Form a_n', placeholder: 'Write as difference of two terms in n' },
+              { key: 'behavior', label: 'Behavior', placeholder: 'Converges or Diverges' },
+              { key: 'sum', label: 'Exact Sum (if convergent)', placeholder: 'Enter exact sum or DNE' }
+            ],
+            hints: [
+              'Rewrite the logarithm of a quotient as a difference of two logarithms.',
+              'Collapse the $N$-th partial sum $S_N$ by canceling adjacent terms.',
+              'Evaluate $\\lim_{N \\to \\infty} S_N$.'
+            ],
+            solution: `By logarithm rules, $a_n = ${teleStr}$. The $N$-th partial sum collapses to $$S_N = ${snFormula} \\to \\infty \\quad \\text{as } N \\to \\infty.$$ Therefore the series <strong>diverges</strong> (Sum: <code>DNE</code>).`,
+            expectedDisplay: `${teleStr} | Diverges | Sum: DNE`,
+            check(ans) {
+              const equivOk = compareExprInN(ans.tele, teleStr);
+              const diffFormOk = hasTopLevelSubtraction(ans.tele);
+              const tOk = equivOk && diffFormOk;
+              const bOk = matchBehavior(ans.behavior, 'diverges');
+              const sOk = isDNEorBlank(ans.sum);
+              if (tOk && bOk && sOk) {
+                return { correct: true, feedback: 'Correct! Partial sums grow without bound (∞), so the series diverges.' };
+              }
+              return { correct: false, feedback: 'Use ln(A/B) = ln(A) - ln(B) and check the limit of S_N as N → ∞.' };
+            }
+          };
+        }
+      }
+    ];
+
+    /*************************************************************************
+     * 3. SEEDED RNG, MATH HELPERS & ANSWER VALIDATION HELPERS
+     *************************************************************************/
+    let currentRng = Math.random;
+
+    function createRng(seed) {
+      let a = seed >>> 0;
+      return function () {
+        a |= 0;
+        a = (a + 0x6D2B79F5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    function randInt(min, max) {
+      return Math.floor(currentRng() * (max - min + 1)) + min;
+    }
+
+    function randChoice(arr) {
+      return arr[Math.floor(currentRng() * arr.length)];
+    }
+
+    function gcd(a, b) {
+      a = Math.abs(Math.round(a));
+      b = Math.abs(Math.round(b));
+      while (b !== 0) {
+        const temp = b;
+        b = a % b;
+        a = temp;
+      }
+      return a || 1;
+    }
+
+    function formatFrac(num, den) {
+      if (den === 0) return 'DNE';
+      if (num === 0) return '0';
+      const sign = (num < 0) ^ (den < 0) ? '-' : '';
+      const n = Math.abs(num);
+      const d = Math.abs(den);
+      const g = gcd(n, d);
+      const rn = n / g;
+      const rd = d / g;
+      return rd === 1 ? `${sign}${rn}` : `${sign}${rn}/${rd}`;
+    }
+
+    function formatFracLatex(num, den) {
+      if (den === 0) return '\\text{DNE}';
+      if (num === 0) return '0';
+      const sign = (num < 0) ^ (den < 0) ? '-' : '';
+      const n = Math.abs(num);
+      const d = Math.abs(den);
+      const g = gcd(n, d);
+      const rn = n / g;
+      const rd = d / g;
+      return rd === 1 ? `${sign}${rn}` : `${sign}\\frac{${rn}}{${rd}}`;
+    }
+
+    function compareScalar(userStr, target) {
+      const raw = (userStr ?? '').toString().trim();
+      if (target === 'DNE') {
+        return isDNEorBlank(raw);
+      }
+      if (!raw) return false;
+
+      if (target === 'inf' || target === Infinity) {
+        return isInfinityToken(raw);
+      }
+      if (target === '-inf' || target === -Infinity) {
+        return isNegInfinityToken(raw);
+      }
+
+      const targetVal = typeof target === 'number' ? target : evalMathExpr(target);
+      const userVal = evalMathExpr(raw);
+      if (Number.isNaN(targetVal) || Number.isNaN(userVal) || !Number.isFinite(userVal)) {
+        return false;
+      }
+      return Math.abs(userVal - targetVal) <= 1e-4 * Math.max(1, Math.abs(targetVal));
+    }
+
+    function matchBehavior(userStr, expected) {
+      const s = normalizeText(userStr).replace(/[^a-z]/g, '');
+      if (!s) return false;
+      if (expected === 'converges') {
+        return ['converges', 'converge', 'convergent', 'conv', 'c'].includes(s);
+      }
+      if (expected === 'diverges') {
+        return ['diverges', 'diverge', 'divergent', 'div', 'd'].includes(s);
+      }
+      return false;
+    }
+
+    function matchYesNo(userStr, expected) {
+      const s = normalizeText(userStr).replace(/[^a-z]/g, '');
+      if (expected === 'yes') {
+        return ['yes', 'y', 'true', 't'].includes(s);
+      }
+      if (expected === 'no') {
+        return ['no', 'n', 'false', 'f'].includes(s);
+      }
+      return false;
+    }
+
+    function matchNthTermTest(userStr) {
+      const s = normalizeText(userStr).replace(/[^a-z0-9]/g, '');
+      if (!s) return false;
+      return (
+        s.includes('nthterm') ||
+        s.includes('nterm') ||
+        s.includes('divergencetest') ||
+        s.includes('testfordivergence') ||
+        s.includes('limittest')
+      );
+    }
+
+    function matchSeriesType(userStr, expected) {
+      const s = normalizeText(userStr).replace(/[^a-z]/g, '');
+      if (!s) return false;
+      if (expected === 'p-series') {
+        return ['pseries', 'p', 'harmonic', 'harmonicseries'].includes(s);
+      }
+      if (expected === 'geometric') {
+        return ['geometric', 'geometricseries', 'geom', 'g'].includes(s);
+      }
+      if (expected === 'neither') {
+        return ['neither', 'integral', 'integraltest', 'none'].includes(s);
+      }
+      return false;
+    }
+
+    function escapeHtml(str) {
+      return (str ?? '')
+        .toString()
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    /*************************************************************************
+     * 4. APPLICATION STATE, PERSISTENCE & KATEX RENDERER
+     *************************************************************************/
+    const STORAGE_KEY = 'calc2_seq_series_review_9_1_9_4_v2';
+
+    let state = {
+      studentName: '',
+      streak: 0,
+      bestStreak: 0,
+      extraSolved: 0,
+      totalHintsUsed: 0,
+      masteryGoal: 23,
+      activeFilter: 'all',
+      problems: {}
+    };
+
+    function buildProblemFromSeed(tpl, variantIndex, seed) {
+      if (!variantIndex || variantIndex === 0) {
+        return tpl.initial();
+      }
+      currentRng = createRng(seed);
+      try {
+        return tpl.generate();
+      } finally {
+        currentRng = Math.random;
+      }
+    }
+
+    function initProblemState(tpl, isVariant = false) {
+      const prev = state.problems[tpl.id];
+      const nextVariantIndex = isVariant ? (prev ? prev.variantIndex + 1 : 1) : 0;
+      const seed = isVariant ? Math.floor(Math.random() * 1e9) + 1 : 0;
+      const currentProblem = buildProblemFromSeed(tpl, nextVariantIndex, seed);
+
+      state.problems[tpl.id] = {
+        variantIndex: nextVariantIndex,
+        seed,
+        currentProblem,
+        answers: {},
+        attempts: 0,
+        hintsRevealed: 0,
+        status: 'not_started',
+        solutionVisible: false,
+        coreMastered: isVariant && prev ? Boolean(prev.coreMastered) : false,
+        variantCounted: false,
+        feedback: '',
+        feedbackType: ''
+      };
+    }
+
+    function saveState() {
+      try {
+        const serializableProblems = {};
+        for (const tpl of PROBLEM_TEMPLATES) {
+          const p = state.problems[tpl.id];
+          if (!p) continue;
+          serializableProblems[tpl.id] = {
+            variantIndex: p.variantIndex,
+            seed: p.seed,
+            answers: p.answers,
+            attempts: p.attempts,
+            hintsRevealed: p.hintsRevealed,
+            status: p.status,
+            solutionVisible: p.solutionVisible,
+            coreMastered: p.coreMastered,
+            variantCounted: p.variantCounted,
+            feedback: p.feedback,
+            feedbackType: p.feedbackType
+          };
+        }
+        const payload = {
+          studentName: state.studentName,
+          streak: state.streak,
+          bestStreak: state.bestStreak,
+          extraSolved: state.extraSolved,
+          totalHintsUsed: state.totalHintsUsed,
+          masteryGoal: state.masteryGoal,
+          activeFilter: state.activeFilter,
+          problems: serializableProblems
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      } catch (e) {
+        // Ignore storage quota or private mode errors
+      }
+    }
+
+    function loadState() {
+      let saved = null;
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) saved = JSON.parse(raw);
+      } catch (e) {
+        saved = null;
+      }
+
+      if (saved && typeof saved === 'object') {
+        state.studentName = saved.studentName || '';
+        state.streak = Number(saved.streak) || 0;
+        state.bestStreak = Number(saved.bestStreak) || 0;
+        state.extraSolved = Number(saved.extraSolved) || 0;
+        state.totalHintsUsed = Number(saved.totalHintsUsed) || 0;
+        state.masteryGoal = Number(saved.masteryGoal) || 23;
+        state.activeFilter = saved.activeFilter || 'all';
+      }
+
+      for (const tpl of PROBLEM_TEMPLATES) {
+        const sp = saved && saved.problems ? saved.problems[tpl.id] : null;
+        if (sp) {
+          const vIdx = Number(sp.variantIndex) || 0;
+          const seed = Number(sp.seed) || 0;
+          const currentProblem = buildProblemFromSeed(tpl, vIdx, seed);
+          state.problems[tpl.id] = {
+            variantIndex: vIdx,
+            seed,
+            currentProblem,
+            answers: sp.answers && typeof sp.answers === 'object' ? sp.answers : {},
+            attempts: Number(sp.attempts) || 0,
+            hintsRevealed: Number(sp.hintsRevealed) || 0,
+            status: sp.status || 'not_started',
+            solutionVisible: Boolean(sp.solutionVisible),
+            coreMastered: Boolean(sp.coreMastered),
+            variantCounted: Boolean(sp.variantCounted),
+            feedback: sp.feedback || '',
+            feedbackType: sp.feedbackType || ''
+          };
+        } else {
+          initProblemState(tpl, false);
+        }
+      }
+    }
+
+    function renderKatexInElement(rootEl) {
+      if (!rootEl || typeof katex === 'undefined') return;
+
+      const explicitNodes = rootEl.querySelectorAll('[data-katex]');
+      explicitNodes.forEach((node) => {
+        const tex = node.getAttribute('data-katex') || '';
+        const displayMode = node.getAttribute('data-display') === 'true';
+        try {
+          katex.render(tex, node, { displayMode, throwOnError: false });
+        } catch (err) {
+          node.textContent = tex;
+        }
+      });
+
+      const walker = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT, {
+        acceptNode(node) {
+          if (!node.nodeValue || !node.nodeValue.includes('$')) {
+            return NodeFilter.FILTER_REJECT;
+          }
+          const parent = node.parentElement;
+          if (!parent) return NodeFilter.FILTER_REJECT;
+          const tag = parent.tagName;
+          if (['SCRIPT', 'STYLE', 'CODE', 'PRE', 'TEXTAREA', 'INPUT'].includes(tag)) {
+            return NodeFilter.FILTER_REJECT;
+          }
+          if (parent.closest('.katex') || parent.hasAttribute('data-katex')) {
+            return NodeFilter.FILTER_REJECT;
+          }
+          return NodeFilter.FILTER_ACCEPT;
+        }
+      });
+
+      const textNodes = [];
+      let current;
+      while ((current = walker.nextNode())) {
+        textNodes.push(current);
+      }
+
+      const mathRegex = /(\$\$[\s\S]+?\$\$|\$[^$\n]+?\$)/g;
+      textNodes.forEach((textNode) => {
+        const text = textNode.nodeValue;
+        const parts = text.split(mathRegex);
+        if (parts.length <= 1) return;
+
+        const frag = document.createDocumentFragment();
+        parts.forEach((part) => {
+          if (!part) return;
+          if (part.startsWith('$$') && part.endsWith('$$') && part.length > 4) {
+            const tex = part.slice(2, -2);
+            const span = document.createElement('span');
+            try {
+              katex.render(tex, span, { displayMode: true, throwOnError: false });
+            } catch (e) {
+              span.textContent = part;
+            }
+            frag.appendChild(span);
+          } else if (part.startsWith('$') && part.endsWith('$') && part.length > 2) {
+            const tex = part.slice(1, -1);
+            const span = document.createElement('span');
+            try {
+              katex.render(tex, span, { displayMode: false, throwOnError: false });
+            } catch (e) {
+              span.textContent = part;
+            }
+            frag.appendChild(span);
+          } else {
+            frag.appendChild(document.createTextNode(part));
+          }
+        });
+        textNode.parentNode.replaceChild(frag, textNode);
+      });
+    }
+
+    /*************************************************************************
+     * 5. WORKSHEET UI RENDERING & INTERACTIONS
+     *************************************************************************/
+    function updateDashboardStats() {
+      const nameInput = document.getElementById('student-name');
+      if (nameInput && nameInput.value !== state.studentName) {
+        nameInput.value = state.studentName;
+      }
+
+      const coreMasteredCount = PROBLEM_TEMPLATES.filter(
+        (tpl) => state.problems[tpl.id] && state.problems[tpl.id].coreMastered
+      ).length;
+
+      const totalCore = PROBLEM_TEMPLATES.length;
+      const pct = Math.min(100, Math.round((coreMasteredCount / totalCore) * 100));
+
+      const elCore = document.getElementById('stat-core-mastered');
+      const elBar = document.getElementById('mastery-progress-bar');
+      const elStreak = document.getElementById('stat-streak');
+      const elBest = document.getElementById('stat-best-streak');
+      const elExtra = document.getElementById('stat-extra-solved');
+      const elHints = document.getElementById('stat-hints-used');
+      const elGoalSelect = document.getElementById('mastery-goal-select');
+      const elGoalBanner = document.getElementById('goal-banner');
+
+      if (elCore) elCore.textContent = coreMasteredCount;
+      if (elBar) elBar.style.width = `${pct}%`;
+      if (elStreak) elStreak.textContent = state.streak;
+      if (elBest) elBest.textContent = state.bestStreak;
+      if (elExtra) elExtra.textContent = state.extraSolved;
+      if (elHints) elHints.textContent = state.totalHintsUsed;
+      if (elGoalSelect) elGoalSelect.value = String(state.masteryGoal);
+
+      if (elGoalBanner) {
+        if (coreMasteredCount >= state.masteryGoal) {
+          elGoalBanner.classList.remove('hidden');
+          elGoalBanner.classList.add('inline-flex');
+        } else {
+          elGoalBanner.classList.add('hidden');
+          elGoalBanner.classList.remove('inline-flex');
+        }
+      }
+
+      document.querySelectorAll('.filter-pill').forEach((btn) => {
+        const f = btn.getAttribute('data-filter');
+        if (f === state.activeFilter) {
+          btn.classList.remove('bg-slate-700/70', 'text-slate-300', 'hover:bg-slate-700');
+          btn.classList.add('bg-indigo-600', 'text-white');
+        } else {
+          btn.classList.remove('bg-indigo-600', 'text-white');
+          btn.classList.add('bg-slate-700/70', 'text-slate-300', 'hover:bg-slate-700');
+        }
+      });
+    }
+
+    function renderWorksheet() {
+      updateDashboardStats();
+      const container = document.getElementById('worksheet-container');
+      if (!container) return;
+
+      const visibleSections = SECTIONS.filter(
+        (sec) => state.activeFilter === 'all' || sec.tag === state.activeFilter
+      );
+
+      container.innerHTML = visibleSections
+        .map((sec) => {
+          const secProblems = PROBLEM_TEMPLATES.filter((t) => t.sectionId === sec.id);
+          const masteredInSec = secProblems.filter(
+            (t) => state.problems[t.id] && state.problems[t.id].coreMastered
+          ).length;
+
+          const cardsHtml = secProblems
+            .map((tpl) => {
+              const pState = state.problems[tpl.id];
+              const prob = pState.currentProblem;
+              const maxHints = prob.hints.length;
+
+              let statusBadge = `<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200">Not Started</span>`;
+              let cardBorder = 'border-slate-200';
+              if (pState.status === 'mastered') {
+                statusBadge = `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">✓ Mastered</span>`;
+                cardBorder = 'border-emerald-300 ring-1 ring-emerald-200/70';
+              } else if (pState.status === 'unlocked') {
+                statusBadge = `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-300">Solution Unlocked</span>`;
+                cardBorder = 'border-amber-300';
+              } else if (pState.status === 'in_progress') {
+                statusBadge = `<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-sky-100 text-sky-800 border border-sky-200">In Progress (${pState.attempts}/3)</span>`;
+                cardBorder = 'border-sky-200';
+              }
+
+              const variantBadge =
+                pState.variantIndex > 0
+                  ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-purple-100 text-purple-800 border border-purple-200">♾️ Practice Variant #${pState.variantIndex}</span>`
+                  : '';
+
+              const coreBadge =
+                pState.variantIndex > 0 && pState.coreMastered
+                  ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">Core ✓</span>`
+                  : '';
+
+              const fieldsHtml = prob.fields
+                .map((f) => {
+                  const val = escapeHtml(pState.answers[f.key] || '');
+                  return `
+                    <div class="flex flex-col gap-1">
+                      <label class="text-xs font-semibold text-slate-700">${escapeHtml(f.label)}</label>
+                      <input
+                        type="text"
+                        data-math-input="true"
+                        data-problem-id="${tpl.id}"
+                        data-field-key="${f.key}"
+                        value="${val}"
+                        placeholder="${escapeHtml(f.placeholder)}"
+                        oninput="handleAnswerInput('${tpl.id}', '${f.key}', this.value)"
+                        onkeydown="if (event.key === 'Enter') { event.preventDefault(); checkAnswer('${tpl.id}'); }"
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 font-mono-math text-sm text-slate-900 placeholder-slate-400 transition outline-none"
+                      />
+                    </div>
+                  `;
+                })
+                .join('');
+
+              const gridCols =
+                prob.fields.length === 1
+                  ? 'grid-cols-1'
+                  : prob.fields.length === 2
+                  ? 'grid-cols-1 sm:grid-cols-2'
+                  : 'grid-cols-1 sm:grid-cols-3';
+
+              const feedbackHtml = pState.feedback
+                ? `<div class="mt-3 p-3 rounded-xl text-xs sm:text-sm font-medium border animate-pop-in ${
+                    pState.feedbackType === 'success'
+                      ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
+                      : 'bg-rose-50 border-rose-200 text-rose-900'
+                  }">
+                    ${pState.feedbackType === 'success' ? '🎉 ' : '⚠️ '}${escapeHtml(pState.feedback)}
+                  </div>`
+                : '';
+
+              const hintsHtml =
+                pState.hintsRevealed > 0
+                  ? `<div class="mt-3 p-3.5 rounded-xl bg-amber-50/90 border border-amber-200 space-y-2 animate-pop-in">
+                      <div class="text-xs font-bold uppercase tracking-wider text-amber-800 flex items-center gap-1.5">
+                        <span>💡 Progressive Hints (${pState.hintsRevealed} of ${maxHints})</span>
+                      </div>
+                      <ol class="list-decimal list-inside space-y-1.5 text-xs sm:text-sm text-slate-800">
+                        ${prob.hints
+                          .slice(0, pState.hintsRevealed)
+                          .map((h) => `<li class="leading-relaxed">${h}</li>`)
+                          .join('')}
+                      </ol>
+                    </div>`
+                  : '';
+
+              const canToggleSolution = pState.status === 'mastered' || pState.attempts >= 3;
+              const toggleSolBtn = canToggleSolution
+                ? `<button
+                    type="button"
+                    onclick="toggleSolution('${tpl.id}')"
+                    class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-semibold transition cursor-pointer"
+                  >
+                    ${pState.solutionVisible ? '🙈 Hide Worked Solution' : '📖 View Worked Solution'}
+                  </button>`
+                : '';
+
+              const solutionHtml = pState.solutionVisible
+                ? `<div class="mt-4 p-4 rounded-xl bg-indigo-50/70 border border-indigo-200 text-xs sm:text-sm text-slate-800 space-y-2 animate-pop-in">
+                    <div class="text-xs font-bold uppercase tracking-wider text-indigo-800 flex items-center justify-between flex-wrap gap-2">
+                      <span>📘 Step-by-Step Worked Solution</span>
+                      <span class="font-mono-math text-[11px] bg-white px-2 py-0.5 rounded-md border border-indigo-200 text-indigo-900">
+                        Key: ${escapeHtml(prob.expectedDisplay)}
+                      </span>
+                    </div>
+                    <div class="leading-relaxed space-y-1.5 pt-1">${prob.solution}</div>
+                  </div>`
+                : '';
+
+              return `
+                <article id="card-${tpl.id}" class="bg-white rounded-2xl shadow-xs border ${cardBorder} p-4 sm:p-6 transition-all">
+                  <!-- Card Header -->
+                  <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+                    <div class="flex items-center gap-2 flex-wrap">
+                      <span class="inline-flex items-center justify-center px-2.5 py-1 rounded-lg bg-slate-900 text-white font-mono-math text-xs font-bold">
+                        #${escapeHtml(tpl.label)}
+                      </span>
+                      ${statusBadge}
+                      ${variantBadge}
+                      ${coreBadge}
+                    </div>
+
+                    <div class="flex items-center gap-2 flex-wrap">
+                      <button
+                        type="button"
+                        onclick="revealHint('${tpl.id}')"
+                        ${pState.hintsRevealed >= maxHints ? 'disabled' : ''}
+                        class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer ${
+                          pState.hintsRevealed >= maxHints
+                            ? 'bg-slate-100 text-slate-400 border-slate-200 cursor-not-allowed'
+                            : 'bg-amber-50 hover:bg-amber-100 text-amber-800 border-amber-300'
+                        }"
+                      >
+                        💡 Need a Hint? (${pState.hintsRevealed}/${maxHints})
+                      </button>
+
+                      <button
+                        type="button"
+                        onclick="generateSimilar('${tpl.id}')"
+                        class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 transition cursor-pointer"
+                        title="Generate an infinite randomized similar problem"
+                      >
+                        ↻ Similar Question
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Math Prompt -->
+                  <div class="my-4 px-4 py-3 rounded-xl bg-slate-50 border border-slate-200/80 overflow-x-auto">
+                    <div data-katex="${escapeHtml(prob.latex)}" data-display="true"></div>
+                  </div>
+
+                  <!-- Free-Response Input Boxes -->
+                  <div class="grid ${gridCols} gap-3">
+                    ${fieldsHtml}
+                  </div>
+
+                  <!-- Submit & Action Row -->
+                  <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-2 flex-wrap">
+                      <button
+                        type="button"
+                        onclick="checkAnswer('${tpl.id}')"
+                        class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 active:bg-indigo-700 text-white text-xs sm:text-sm font-semibold shadow-xs transition cursor-pointer"
+                      >
+                        ✓ Check Answer
+                      </button>
+                      ${toggleSolBtn}
+                    </div>
+                    <div class="text-xs text-slate-500 font-medium">
+                      Attempts: <span class="font-bold text-slate-700">${pState.attempts}</span> / 3
+                    </div>
+                  </div>
+
+                  ${feedbackHtml}
+                  ${hintsHtml}
+                  ${solutionHtml}
+                </article>
+              `;
+            })
+            .join('');
+
+          return `
+            <section class="space-y-4">
+              <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-xs border border-slate-200">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div>
+                    <div class="flex items-center gap-2">
+                      <span class="px-2.5 py-0.5 rounded-md bg-indigo-100 text-indigo-800 font-bold text-xs">
+                        §${escapeHtml(sec.tag)}
+                      </span>
+                      <span class="text-xs font-semibold text-slate-500">
+                        Section Core Mastery: ${masteredInSec} / ${secProblems.length}
+                      </span>
+                    </div>
+                    <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1">
+                      ${escapeHtml(sec.title)}
+                    </h2>
+                  </div>
+
+                  <button
+                    type="button"
+                    onclick="generateSectionSimilar('${sec.id}')"
+                    class="self-start sm:self-center shrink-0 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold shadow-xs transition cursor-pointer"
+                  >
+                    ↻ New Practice Set (§${escapeHtml(sec.tag)})
+                  </button>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-600 mt-2.5 leading-relaxed">
+                  ${sec.instructions}
+                </p>
+              </div>
+
+              <div class="space-y-4">
+                ${cardsHtml}
+              </div>
+            </section>
+          `;
+        })
+        .join('');
+
+      renderKatexInElement(container);
+    }
+
+    function handleAnswerInput(id, fieldKey, val) {
+      if (!state.problems[id]) return;
+      state.problems[id].answers[fieldKey] = val;
+      saveState();
+    }
+
+    function checkAnswer(id) {
+      const tpl = PROBLEM_TEMPLATES.find((t) => t.id === id);
+      const pState = state.problems[id];
+      if (!tpl || !pState) return;
+
+      const res = pState.currentProblem.check(pState.answers);
+      if (res.correct) {
+        if (pState.status !== 'mastered') {
+          state.streak += 1;
+          if (state.streak > state.bestStreak) {
+            state.bestStreak = state.streak;
+          }
+          if (pState.variantIndex === 0) {
+            pState.coreMastered = true;
+          } else if (!pState.variantCounted) {
+            pState.variantCounted = true;
+            state.extraSolved += 1;
+          }
+        }
+        pState.status = 'mastered';
+        pState.feedback = res.feedback || 'Spot on! Great job.';
+        pState.feedbackType = 'success';
+      } else {
+        if (pState.status !== 'mastered') {
+          pState.attempts += 1;
+          state.streak = 0;
+          if (pState.attempts >= 3) {
+            pState.status = 'unlocked';
+            pState.solutionVisible = true;
+            pState.feedback = `${res.feedback || 'Incorrect.'} (3/3 attempts used — full worked solution unlocked below!)`;
+          } else {
+            pState.status = 'in_progress';
+            pState.feedback = `${res.feedback || 'Not quite — review the hints and try again.'} (Attempt ${pState.attempts} of 3)`;
+          }
+        } else {
+          pState.feedback = res.feedback || 'Check your inputs again.';
+        }
+        pState.feedbackType = 'error';
+      }
+
+      saveState();
+      renderWorksheet();
+    }
+
+    function revealHint(id) {
+      const pState = state.problems[id];
+      if (!pState) return;
+      const maxHints = pState.currentProblem.hints.length;
+      if (pState.hintsRevealed < maxHints) {
+        pState.hintsRevealed += 1;
+        state.totalHintsUsed += 1;
+        saveState();
+        renderWorksheet();
+      }
+    }
+
+    function toggleSolution(id) {
+      const pState = state.problems[id];
+      if (!pState) return;
+      pState.solutionVisible = !pState.solutionVisible;
+      saveState();
+      renderWorksheet();
+    }
+
+    function generateSimilar(id) {
+      const tpl = PROBLEM_TEMPLATES.find((t) => t.id === id);
+      if (!tpl) return;
+      initProblemState(tpl, true);
+      saveState();
+      renderWorksheet();
+    }
+
+    function generateSectionSimilar(sectionId) {
+      PROBLEM_TEMPLATES.filter((t) => t.sectionId === sectionId).forEach((tpl) => {
+        initProblemState(tpl, true);
+      });
+      saveState();
+      renderWorksheet();
+    }
+
+    function setFilter(filterTag) {
+      state.activeFilter = filterTag;
+      saveState();
+      renderWorksheet();
+    }
+
+    function updateMasteryGoal(val) {
+      state.masteryGoal = Number(val) || 23;
+      saveState();
+      updateDashboardStats();
+    }
+
+    /*************************************************************************
+     * 6. TURN-IN SUMMARY MODAL, EXPORT & RESET
+     *************************************************************************/
+    function openSummaryModal() {
+      const student = state.studentName.trim() || '_______________________';
+      const coreMasteredCount = PROBLEM_TEMPLATES.filter(
+        (tpl) => state.problems[tpl.id] && state.problems[tpl.id].coreMastered
+      ).length;
+
+      document.getElementById('report-student-name').textContent = student;
+      document.getElementById('report-date').textContent = new Date().toLocaleString();
+      document.getElementById('report-goal').textContent = `${state.masteryGoal} / 23`;
+      document.getElementById('report-core-score').textContent = `${coreMasteredCount} / 23`;
+      document.getElementById('report-extra-score').textContent = String(state.extraSolved);
+      document.getElementById('report-best-streak').textContent = `${state.bestStreak} 🔥`;
+      document.getElementById('report-hints-used').textContent = String(state.totalHintsUsed);
+
+      const tbody = document.getElementById('report-table-body');
+      tbody.innerHTML = PROBLEM_TEMPLATES.map((tpl) => {
+        const pState = state.problems[tpl.id];
+        const prob = pState.currentProblem;
+        const userAns = prob.fields
+          .map((f) => `<span class="font-semibold">${escapeHtml(f.label)}:</span> ${escapeHtml(pState.answers[f.key] || '—')}`)
+          .join('<br/>');
+
+        let statusPill = `<span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 font-semibold">Not Started</span>`;
+        if (pState.status === 'mastered') {
+          statusPill = `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold">Mastered ✓</span>`;
+        } else if (pState.status === 'unlocked') {
+          statusPill = `<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-bold">Solution Viewed</span>`;
+        } else if (pState.status === 'in_progress') {
+          statusPill = `<span class="px-2 py-0.5 rounded-full bg-sky-100 text-sky-800 font-semibold">In Progress</span>`;
+        }
+
+        const variantTag =
+          pState.variantIndex > 0
+            ? `<div class="text-[10px] text-purple-700 font-bold mt-0.5">Variant #${pState.variantIndex}</div>`
+            : '';
+
+        return `
+          <tr>
+            <td class="py-2 px-3 font-mono-math font-bold text-slate-900">${escapeHtml(tpl.label)}${variantTag}</td>
+            <td class="py-2 px-3 text-slate-600">§${escapeHtml(tpl.sectionTag)}</td>
+            <td class="py-2 px-3"><span data-katex="${escapeHtml(prob.latex)}"></span></td>
+            <td class="py-2 px-3 font-mono-math text-slate-800">${userAns}</td>
+            <td class="py-2 px-3 text-center font-semibold">${pState.attempts}/3</td>
+            <td class="py-2 px-3 text-center font-semibold">${pState.hintsRevealed}/3</td>
+            <td class="py-2 px-3">${statusPill}</td>
+          </tr>
+        `;
+      }).join('');
+
+      renderKatexInElement(tbody);
+
+      const modal = document.getElementById('summary-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeSummaryModal() {
+      const modal = document.getElementById('summary-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function downloadSummaryTxt() {
+      const student = state.studentName.trim() || 'Student';
+      const coreMasteredCount = PROBLEM_TEMPLATES.filter(
+        (tpl) => state.problems[tpl.id] && state.problems[tpl.id].coreMastered
+      ).length;
+
+      const lines = [
+        '====================================================================',
+        'CALCULUS II HONORS — SEQUENCES AND SERIES BASICS REVIEW (9.1 - 9.4)',
+        '====================================================================',
+        `Student Name:          ${student}`,
+        `Generated:             ${new Date().toLocaleString()}`,
+        `Core Mastery Score:    ${coreMasteredCount} / 23 (Goal: ${state.masteryGoal} / 23)`,
+        `Extra Practice Solved: ${state.extraSolved}`,
+        `Best Streak:           ${state.bestStreak}`,
+        `Total Hints Used:      ${state.totalHintsUsed}`,
+        '--------------------------------------------------------------------',
+        ''
+      ];
+
+      PROBLEM_TEMPLATES.forEach((tpl) => {
+        const pState = state.problems[tpl.id];
+        const prob = pState.currentProblem;
+        const userAns = prob.fields
+          .map((f) => `${f.label}: ${pState.answers[f.key] || '—'}`)
+          .join(' | ');
+        const variantNote = pState.variantIndex > 0 ? ` [Variant #${pState.variantIndex}]` : '';
+        const statusText =
+          pState.status === 'mastered'
+            ? 'Mastered'
+            : pState.status === 'unlocked'
+            ? 'Solution Viewed'
+            : pState.status === 'in_progress'
+            ? 'In Progress'
+            : 'Not Started';
+
+        lines.push(`#${tpl.label} (§${tpl.sectionTag})${variantNote} — Status: ${statusText} (Tries: ${pState.attempts}/3, Hints: ${pState.hintsRevealed}/3)`);
+        lines.push(`   Prompt:   ${prob.latex}`);
+        lines.push(`   Response: ${userAns}`);
+        lines.push('');
+      });
+
+      const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const safeName = student.replace(/[^a-zA-Z0-9_-]/g, '_');
+      a.href = url;
+      a.download = `Calc2_Review_9.1-9.4_${safeName}.txt`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function resetAllProgress() {
+      const modal = document.getElementById('confirm-modal');
+      const yesBtn = document.getElementById('confirm-yes-btn');
+      yesBtn.onclick = () => {
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+        } catch (e) {}
+        state.streak = 0;
+        state.bestStreak = 0;
+        state.extraSolved = 0;
+        state.totalHintsUsed = 0;
+        state.activeFilter = 'all';
+        for (const tpl of PROBLEM_TEMPLATES) {
+          initProblemState(tpl, false);
+        }
+        saveState();
+        renderWorksheet();
+        closeConfirmModal();
+      };
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeConfirmModal() {
+      const modal = document.getElementById('confirm-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      renderWorksheet();
+    });
+  </script>
+</body>
+</html>
